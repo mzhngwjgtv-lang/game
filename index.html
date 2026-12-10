@@ -327,7 +327,7 @@
         </div>
       </div>
 
-      <!-- ГЕНЕРАТОР ИМЕННОГО СЕРТИФИКАТА -->
+      <!-- ГЕНЕРАТОР ИМЕННОГО СЕРТИФИКАТА + МОБИЛЬНЫЙ ПРЕДПРОСМОТР -->
       <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-cyan-500/30 mb-6 text-left">
         <label class="block text-xs font-bold text-cyan-300 uppercase tracking-wider mb-1.5">
           📜 Скачать именной сертификат (с твоим архетипом и двумя QR-кодами):
@@ -335,8 +335,9 @@
         <input id="player-name-input" type="text" placeholder="Введите Имя и Фамилию" maxlength="42"
                class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white font-semibold mb-3">
         <button type="button" onclick="generateCertificate()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:opacity-95 text-slate-950 font-extrabold text-sm shadow-lg shadow-cyan-500/20 active:scale-95 transition cursor-pointer">
-          📥 Скачать именной сертификат (PNG)
+          📥 Создать и скачать сертификат (PNG)
         </button>
+        <div id="cert-preview-box" class="hidden mt-4 p-3 rounded-2xl bg-slate-950 border border-cyan-500/40 text-center space-y-2.5"></div>
       </div>
 
       <!-- ВИТРИНА ДЕЯТЕЛЬНОСТИ / ПЕРЕХОД В КАНАЛЫ -->
@@ -515,7 +516,6 @@
       s10UsedArtifacts: []
     };
 
-    // Обработка фолбэков для intro.mp4 и outro_avatar.mp4
     const introVideo = document.getElementById('intro-video');
     if (introVideo) {
       const showIntroFallback = () => {
@@ -1617,7 +1617,7 @@
     }
 
     /* =====================================================================
-       4. ПОБЕДА, ПЕРСОНАЛЬНОЕ НЕЙРО-ДОСЬЕ И СЕРТИФИКАТ
+       4. ПОБЕДА, ПЕРСОНАЛЬНОЕ НЕЙРО-ДОСЬЕ И МОБИЛЬНЫЙ СЕРТИФИКАТ
        ===================================================================== */
     function buildNeuroDossier(spentSec) {
       const m = Math.floor(spentSec / 60).toString().padStart(2, '0');
@@ -1680,7 +1680,6 @@
       document.getElementById('victory-screen').classList.remove('hidden');
       document.getElementById('victory-rank-badge').textContent = `ВСЕ 10 ШЛЮЗОВ ВЗЛОМАНЫ • ${state.computedArchetype.toUpperCase()}`;
 
-      // Плавный запуск видео-обращения автора (если браузер разрешает)
       if (outroVideo && !document.getElementById('outro-video-box').classList.contains('hidden')) {
         outroVideo.play().catch(() => {});
       }
@@ -1707,19 +1706,8 @@
       document.getElementById('protalk-drawer').classList.add('hidden');
     }
 
-    /* --- ГЕНЕРАЦИЯ ИМЕННОГО PNG-СЕРТИФИКАТА --- */
-    async function generateCertificate() {
-      sfxSuccess();
-      const rawName = document.getElementById('player-name-input').value.trim();
-      const playerName = rawName || 'Исследователь нейросетей';
-
-      const spentSec = TOTAL_SECONDS - state.timeLeft;
-      const m = Math.floor(spentSec / 60).toString().padStart(2, '0');
-      const s = (spentSec % 60).toString().padStart(2, '0');
-      const timeStr = `${m}:${s}`;
-      const today = new Date().toLocaleDateString('ru-RU');
-      const rankLine = `АРХЕТИП: ${state.computedArchetype.toUpperCase()} (10/10 ШЛЮЗОВ)`;
-
+    /* --- ОТРИСОВКА И УНИВЕРСАЛЬНОЕ МОБИЛЬНОЕ СОХРАНЕНИЕ СЕРТИФИКАТА --- */
+    async function renderCertificateCanvas(playerName, timeStr, today, rankLine, includeAvatar = true) {
       const canvas = document.getElementById('cert-canvas');
       const ctx = canvas.getContext('2d');
 
@@ -1790,30 +1778,32 @@
       ctx.fillText(`ВРЕМЯ ВЗЛОМА: ${timeStr}   •   СТАБИЛЬНОСТЬ: ${state.lives}/3   •   ДАТА: ${today}`, canvas.width / 2, 580);
 
       let textStartX = 95;
-      try {
-        const avatarImg = new Image();
-        await new Promise((res, rej) => {
-          avatarImg.onload = res;
-          avatarImg.onerror = rej;
-          avatarImg.src = 'author.jpeg';
-        });
-        const cx = 145, cy = 708, r = 54;
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(cx, cy, r, 0, Math.PI * 2);
-        ctx.closePath();
-        ctx.clip();
-        ctx.drawImage(avatarImg, cx - r, cy - r, r * 2, r * 2);
-        ctx.restore();
+      if (includeAvatar) {
+        try {
+          const avatarImg = new Image();
+          await new Promise((res, rej) => {
+            avatarImg.onload = res;
+            avatarImg.onerror = rej;
+            avatarImg.src = 'author.jpeg';
+          });
+          const cx = 145, cy = 708, r = 54;
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.closePath();
+          ctx.clip();
+          ctx.drawImage(avatarImg, cx - r, cy - r, r * 2, r * 2);
+          ctx.restore();
 
-        ctx.strokeStyle = '#22d3ee';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.arc(cx, cy, r + 2, 0, Math.PI * 2);
-        ctx.stroke();
+          ctx.strokeStyle = '#22d3ee';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r + 2, 0, Math.PI * 2);
+          ctx.stroke();
 
-        textStartX = 220;
-      } catch (e) {}
+          textStartX = 220;
+        } catch (e) {}
+      }
 
       ctx.textAlign = 'left';
       ctx.fillStyle = '#22d3ee';
@@ -1854,10 +1844,71 @@
       ctx.fillStyle = '#c084fc';
       ctx.fillText('КАНАЛ В МАКС', 1041, 776);
 
-      const link = document.createElement('a');
-      link.download = `Сертификат_АЛИСА9000_${playerName.replace(/\s+/g, '_')}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
+      return canvas;
+    }
+
+    async function generateCertificate() {
+      sfxSuccess();
+      const rawName = document.getElementById('player-name-input').value.trim();
+      const playerName = rawName || 'Исследователь нейросетей';
+
+      const spentSec = TOTAL_SECONDS - state.timeLeft;
+      const m = Math.floor(spentSec / 60).toString().padStart(2, '0');
+      const s = (spentSec % 60).toString().padStart(2, '0');
+      const timeStr = `${m}:${s}`;
+      const today = new Date().toLocaleDateString('ru-RU');
+      const rankLine = `АРХЕТИП: ${state.computedArchetype.toUpperCase()} (10/10 ШЛЮЗОВ)`;
+      const fileName = `Сертификат_АЛИСА9000_${playerName.replace(/\s+/g, '_')}.png`;
+
+      let canvas = await renderCertificateCanvas(playerName, timeStr, today, rankLine, true);
+      let dataUrl = '';
+
+      try {
+        dataUrl = canvas.toDataURL('image/png');
+      } catch (e) {
+        canvas = await renderCertificateCanvas(playerName, timeStr, today, rankLine, false);
+        dataUrl = canvas.toDataURL('image/png');
+      }
+
+      const previewBox = document.getElementById('cert-preview-box');
+      if (previewBox) {
+        previewBox.classList.remove('hidden');
+        previewBox.innerHTML = `
+          <div class="text-[11px] text-emerald-300 font-semibold leading-snug">
+            ✅ Сертификат готов! Если файл не сохранился автоматически — <b>зажмите картинку пальцем</b> и выберите «Сохранить в Фото».
+          </div>
+          <img src="${dataUrl}" alt="Именной сертификат" class="w-full rounded-xl border border-slate-700 shadow-lg">
+          <button type="button" id="btn-share-cert" class="w-full py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 font-bold text-xs cursor-pointer">
+            📤 Сохранить в галерею / Отправить
+          </button>
+        `;
+      }
+
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        const blobUrl = URL.createObjectURL(blob);
+
+        const link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        const shareBtn = document.getElementById('btn-share-cert');
+        if (shareBtn) {
+          shareBtn.onclick = async () => {
+            const file = new File([blob], fileName, { type: 'image/png' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              try {
+                await navigator.share({ files: [file], title: 'Сертификат взломщика ИИ' });
+              } catch (e) {}
+            } else {
+              window.open(blobUrl, '_blank');
+            }
+          };
+        }
+      }, 'image/png');
     }
   </script>
 </body>
