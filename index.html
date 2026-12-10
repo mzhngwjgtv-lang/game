@@ -35,19 +35,24 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       min-height: 100dvh;
       overflow-x: hidden;
+      transition: filter 0.3s ease;
+    }
+
+    body.glitch-invert {
+      filter: invert(0.92) hue-rotate(180deg);
     }
 
     .glass-panel {
-      background: linear-gradient(145deg, rgba(10, 16, 32, 0.88), rgba(6, 10, 22, 0.94));
+      background: linear-gradient(145deg, rgba(10, 16, 32, 0.90), rgba(6, 10, 22, 0.95));
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(34, 211, 238, 0.22);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(34, 211, 238, 0.24);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
     }
 
     .ai-core {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 9999px;
       position: relative;
       display: flex;
@@ -64,8 +69,8 @@
       animation: corePulse 2.4s infinite ease-in-out;
     }
     .ai-core-pupil {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       border-radius: 9999px;
       background: var(--core-color, #22d3ee);
       box-shadow: 0 0 14px var(--core-color, #22d3ee);
@@ -105,6 +110,64 @@
       to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
     }
 
+    /* Плитки кибер-пазла 3x3 */
+    .puzzle-tile {
+      aspect-ratio: 16 / 10;
+      background-image: url('bg_lab.jpeg');
+      background-size: 300% 300%;
+      border-radius: 10px;
+      border: 2px solid rgba(34, 211, 238, 0.35);
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+    .puzzle-tile.selected {
+      border-color: #f59e0b;
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.75);
+      transform: scale(0.95);
+    }
+    .puzzle-tile.correct {
+      border-color: rgba(16, 185, 129, 0.7);
+    }
+
+    /* Слайдер Temperature */
+    input[type=range].cyber-range {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8 0%, #10b981 25%, #f59e0b 65%, #f43f5e 100%);
+      outline: none;
+    }
+    input[type=range].cyber-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 3px solid #22d3ee;
+      box-shadow: 0 0 15px #22d3ee;
+      cursor: pointer;
+    }
+
+    /* Рентген-сканер */
+    .xray-container {
+      position: relative;
+      overflow: hidden;
+      touch-action: none;
+    }
+    .xray-lens {
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      border-radius: 9999px;
+      border: 2px solid #22d3ee;
+      box-shadow: 0 0 25px rgba(34, 211, 238, 0.6), inset 0 0 20px rgba(34, 211, 238, 0.25);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 20;
+    }
+
     .drawer-backdrop { transition: opacity 0.3s ease; }
     .drawer-sheet { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
   </style>
@@ -114,8 +177,8 @@
   <!-- ЭКРАН 0: КИНО-ИНТРО -->
   <section id="screen-intro" class="fixed inset-0 z-50 bg-slate-950 flex flex-col items-center justify-center p-4 overflow-y-auto">
     <div class="w-full max-w-2xl glass-panel rounded-3xl overflow-hidden border border-cyan-500/30 flex flex-col my-auto">
-      <div class="relative w-full max-h-[45dvh] bg-slate-900 flex items-center justify-center overflow-hidden">
-        <video id="intro-video" class="w-full h-full max-h-[45dvh] object-contain" playsinline controls poster="bg_lab.jpeg">
+      <div class="relative w-full max-h-[44dvh] bg-slate-900 flex items-center justify-center overflow-hidden">
+        <video id="intro-video" class="w-full h-full max-h-[44dvh] object-contain" playsinline controls poster="bg_lab.jpeg">
           <source src="intro.mp4" type="video/mp4">
         </video>
         <div id="intro-fallback" class="hidden py-10 px-6 bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 flex flex-col items-center justify-center text-center w-full">
@@ -126,15 +189,15 @@
           <span class="text-[11px] font-mono uppercase tracking-[0.25em] text-cyan-400 mb-1">Протокол безопасности №9000</span>
           <h2 class="text-xl sm:text-2xl font-extrabold text-white">Лаборатория Антона Шарапова</h2>
           <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-md">
-            ИИ-смотритель А.Л.И.С.А.-9000 заблокировала выход. Докажите за 15 минут, что люди мыслят гибче алгоритмов.
+            ИИ-смотритель А.Л.И.С.А.-9000 заблокировала 9 шлюзов лаборатории. Соберите все артефакты взлома за 20 минут и получите персональное нейро-досье!
           </p>
         </div>
       </div>
 
       <div class="p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-950 relative z-20">
         <div>
-          <div class="text-[11px] font-mono text-purple-400 uppercase font-bold">Тест Тьюринга наоборот</div>
-          <div class="text-sm sm:text-base font-bold text-white">4 шлюза • Развилки • Именной сертификат</div>
+          <div class="text-[11px] font-mono text-purple-400 uppercase font-bold">Тест Тьюринга наоборот • Полная версия</div>
+          <div class="text-sm sm:text-base font-bold text-white">9 интерактивных шлюзов • Артефакты • Нейро-досье</div>
         </div>
         <button type="button" id="btn-start-game" onclick="startGame()" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white font-extrabold text-sm tracking-wide shadow-lg shadow-cyan-500/25 active:scale-95 transition cursor-pointer relative z-30">
           ▶ Начать взлом
@@ -144,14 +207,14 @@
   </section>
 
   <!-- ВЕРХНЯЯ ПАНЕЛЬ HUD -->
-  <header class="sticky top-0 z-30 border-b border-cyan-500/20 bg-slate-950/85 backdrop-blur-md px-3 py-2.5">
+  <header class="sticky top-0 z-30 border-b border-cyan-500/20 bg-slate-950/90 backdrop-blur-md px-3 py-2">
     <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-2">
         <div id="hearts-box" class="flex gap-1 text-base sm:text-lg" title="Стабильность системы">
           <span>❤️</span><span>❤️</span><span>❤️</span>
         </div>
         <div class="px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-800 font-mono text-xs font-bold text-cyan-300">
-          Шлюз <span id="hud-stage">1</span>/4
+          Шлюз <span id="hud-stage">1</span>/9
         </div>
       </div>
 
@@ -168,16 +231,16 @@
 
       <div class="flex items-center gap-2 bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-800">
         <span class="text-xs">⏱️</span>
-        <span id="hud-timer" class="font-mono text-sm sm:text-base font-extrabold text-cyan-400">15:00</span>
+        <span id="hud-timer" class="font-mono text-sm sm:text-base font-extrabold text-cyan-400">20:00</span>
       </div>
     </div>
   </header>
 
   <!-- ОСНОВНОЙ ИГРОВОЙ КОНТЕЙНЕР -->
-  <main class="flex-1 w-full max-w-3xl mx-auto px-3 py-4 pb-24 flex flex-col justify-center">
+  <main class="flex-1 w-full max-w-3xl mx-auto px-3 py-3 pb-28 flex flex-col justify-center">
     
     <!-- КАРТОЧКА ТЕКУЩЕГО ШЛЮЗА -->
-    <div id="stage-card" class="glass-panel rounded-3xl p-4 sm:p-6 transition-all duration-300">
+    <div id="stage-card" class="glass-panel rounded-3xl p-4 sm:p-6 transition-all duration-300 relative">
       <div class="flex items-center justify-between gap-2 mb-3">
         <span id="stage-tag" class="px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
           Шлюз 01 • Детектор галлюцинаций
@@ -208,35 +271,62 @@
       <div id="feedback-banner" class="hidden mt-4 p-3.5 rounded-2xl text-xs sm:text-sm font-medium leading-relaxed"></div>
     </div>
 
-    <!-- ЭКРАН ПОБЕДЫ И ГЕНЕРАТОР СЕРТИФИКАТА -->
-    <div id="victory-screen" class="hidden glass-panel rounded-3xl p-5 sm:p-8 text-center">
-      <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-3xl mb-3">
-        🏆
+    <!-- ЭКРАН ПОБЕДЫ: НЕЙРО-ДОСЬЕ + СЕРТИФИКАТ -->
+    <div id="victory-screen" class="hidden glass-panel rounded-3xl p-5 sm:p-7">
+      <div class="text-center mb-5">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-3xl mb-2">
+          🏆
+        </div>
+        <div id="victory-rank-badge" class="text-xs font-mono uppercase tracking-widest text-emerald-400 font-bold">
+          ВСЕ 9 ШЛЮЗОВ ВЗЛОМАНЫ
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Система А.Л.И.С.А.-9000 повержена!</h2>
       </div>
-      <div id="victory-rank-badge" class="text-xs font-mono uppercase tracking-widest text-emerald-400 font-bold">
-        ШЛЮЗЫ ВЗЛОМАНЫ • СТАТУС ПОДТВЕРЖДЁН
-      </div>
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Вы переиграли А.Л.И.С.А.-9000!</h2>
-      <p id="victory-speech" class="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto mt-2 mb-6 leading-relaxed">
-        «Признаю: человеческая смекалка и чувство юмора всё ещё не поддаются линейной аппроксимации. Выход открыт».
-      </p>
 
-      <!-- Генератор именного сертификата -->
-      <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-cyan-500/30 max-w-md mx-auto mb-6 text-left">
+      <!-- ПЕРСОНАЛЬНОЕ НЕЙРО-ДОСЬЕ И АНАЛИТИКА -->
+      <div class="p-4 sm:p-5 rounded-2xl bg-slate-950/90 border border-purple-500/40 mb-5 space-y-3 text-left">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+          <div>
+            <span class="text-[10px] font-mono uppercase text-purple-400 block">📊 Нейро-досье исследователя</span>
+            <h3 id="dossier-archetype" class="text-base sm:text-lg font-extrabold text-cyan-300">Архетип: Архитектор систем</h3>
+          </div>
+          <div id="dossier-stats" class="text-[11px] font-mono text-slate-400 bg-slate-900 px-2.5 py-1 rounded-lg border border-slate-800">
+            Время: 00:00 • ❤️ 3/3
+          </div>
+        </div>
+
+        <div class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+          <span class="font-bold text-emerald-400">✦ Сильная сторона:</span>
+          <span id="dossier-strength"></span>
+        </div>
+
+        <div class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+          <span class="font-bold text-amber-400">✦ Персональный совет от Лаборатории:</span>
+          <span id="dossier-advice"></span>
+        </div>
+
+        <div class="text-xs text-slate-300 bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+          <span class="font-bold text-cyan-300 block mb-1">🚀 Где твой стиль мышления даст максимум пользы:</span>
+          <span id="dossier-usecase"></span>
+        </div>
+      </div>
+
+      <!-- ГЕНЕРАТОР ИМЕННОГО СЕРТИФИКАТА -->
+      <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-cyan-500/30 mb-6 text-left">
         <label class="block text-xs font-bold text-cyan-300 uppercase tracking-wider mb-1.5">
-          📜 Получить именной сертификат (PNG с двумя QR-кодами):
+          📜 Скачать именной сертификат (с твоим архетипом и двумя QR-кодами):
         </label>
         <input id="player-name-input" type="text" placeholder="Введите Имя и Фамилию" maxlength="42"
                class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white font-semibold mb-3">
         <button type="button" onclick="generateCertificate()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:opacity-95 text-slate-950 font-extrabold text-sm shadow-lg shadow-cyan-500/20 active:scale-95 transition cursor-pointer">
-          📥 Скачать именной сертификат
+          📥 Скачать именной сертификат (PNG)
         </button>
       </div>
 
-      <!-- Витрина деятельности / Переход в каналы -->
-      <div class="border-t border-slate-800 pt-5 max-w-lg mx-auto">
+      <!-- ВИТРИНА ДЕЯТЕЛЬНОСТИ / ПЕРЕХОД В КАНАЛЫ -->
+      <div class="border-t border-slate-800 pt-5 text-center">
         <p class="text-xs text-slate-300 leading-relaxed mb-3">
-          Эта игра собрана без штата программистов с помощью нейросетей в <b class="text-white">Лаборатории Антона Шарапова</b>. Хотите научиться создавать такие же интерактивные игры и ИИ-ботов? Подписывайтесь:
+          Эта игра собрана без штата программистов с помощью нейросетей в <b class="text-white">Лаборатории Антона Шарапова</b>. Хотите научиться создавать такие же интерактивные игры, тренажёры и ИИ-ботов? Подписывайтесь:
         </p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <a href="https://t.me/sharapov_rf" target="_blank" rel="noopener"
@@ -266,13 +356,37 @@
 
   </main>
 
-  <!-- ПЛАВАЮЩАЯ КНОПКА НАПАРНИКА PRO-TALK -->
-  <div class="fixed bottom-4 right-4 z-40">
-    <button type="button" onclick="openProTalkDrawer()" class="flex items-center gap-2.5 px-4 py-3 rounded-full bg-gradient-to-r from-purple-600 to-cyan-500 text-white font-bold text-xs sm:text-sm shadow-2xl shadow-purple-500/40 border border-white/20 active:scale-95 transition cursor-pointer">
-      <span class="w-2.5 h-2.5 rounded-full bg-emerald-300 animate-ping"></span>
-      <span>🤖 Напарник-взломщик</span>
-    </button>
+  <!-- ФЕЙКОВОЕ ОКНО КОНТРАТАКИ А.Л.И.С.А.-9000 НА 9-М ШЛЮЗЕ -->
+  <div id="cat-attack-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border-2 border-rose-500 rounded-3xl p-5 max-w-sm w-full text-center shadow-2xl shadow-rose-500/30 animate-bounce">
+      <div class="text-4xl mb-2">🐈⚠️</div>
+      <div class="text-xs font-mono text-rose-400 uppercase font-bold">Контратака А.Л.И.С.А.-9000</div>
+      <h3 class="text-base font-extrabold text-white mt-1">Обновить прошивку рыжего кота до v2.4?</h3>
+      <p class="text-xs text-slate-300 mt-1.5 mb-4">Внимание: отказ приведёт к мяуканью в системном логе!</p>
+      <button type="button" onclick="dismissCatAttack()" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs cursor-pointer">
+        ✕ Смахнуть спам-окно ИИ
+      </button>
+    </div>
   </div>
+
+  <!-- НИЖНЯЯ ПАНЕЛЬ СКВОЗНОГО ИНВЕНТАРЯ АРТЕФАКТОВ + КНОПКА НАПАРНИКА -->
+  <footer class="fixed bottom-0 inset-x-0 z-40 bg-slate-950/92 backdrop-blur-md border-t border-cyan-500/25 px-3 py-2">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+      <!-- 8 слотов артефактов -->
+      <div class="flex-1 overflow-x-auto">
+        <div class="text-[9px] font-mono uppercase text-slate-400 mb-1">Артефакты взлома (<span id="inv-count">0</span>/8):</div>
+        <div id="inventory-bar" class="flex items-center gap-1.5">
+          <!-- Заполняется скриптом -->
+        </div>
+      </div>
+
+      <!-- Кнопка напарника Pro-Talk -->
+      <button type="button" onclick="openProTalkDrawer()" class="flex-none flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-gradient-to-r from-purple-600 to-cyan-500 text-white font-bold text-xs shadow-lg shadow-purple-500/30 border border-white/20 active:scale-95 transition cursor-pointer">
+        <span class="w-2 h-2 rounded-full bg-emerald-300 animate-ping"></span>
+        <span>🤖 Напарник</span>
+      </button>
+    </div>
+  </footer>
 
   <!-- МОБИЛЬНАЯ ШТОРКА PRO-TALK -->
   <div id="protalk-drawer" class="fixed inset-0 z-50 hidden">
@@ -338,9 +452,20 @@
     }
 
     /* =====================================================================
-       2. СОСТОЯНИЕ ИГРЫ И ТАЙМЕР (15:00 = 900 СЕК)
+       2. СОСТОЯНИЕ ИГРЫ, ТЕЛЕМЕТРИЯ И ИНВЕНТАРЬ
        ===================================================================== */
-    const TOTAL_SECONDS = 900;
+    const TOTAL_SECONDS = 1200; // 20:00
+    const ARTIFACTS = [
+      { id: 'lens', icon: '👁️', name: 'Линза правды' },
+      { id: 'chip', icon: '🧩', name: 'Чип Архитектора' },
+      { id: 'matrix', icon: '💠', name: 'Ядро матрицы' },
+      { id: 'temp', icon: '🌡️', name: 'Стабилизатор' },
+      { id: 'cable', icon: '⚡', name: 'Квантовый кабель' },
+      { id: 'shield', icon: '🛡️', name: 'Крипто-щит' },
+      { id: 'xray', icon: '🔦', name: 'Дешифратор' },
+      { id: 'vector', icon: '🧠', name: 'Векторный ключ' }
+    ];
+
     const state = {
       started: false,
       finished: false,
@@ -348,11 +473,32 @@
       lives: 3,
       timeLeft: TOTAL_SECONDS,
       timerInterval: null,
+      artifacts: [],
+      // Телеметрия для Нейро-досье
+      hintsUsed: 0,
+      errorsByTopic: {
+        hallucinations: 0,
+        prompting: 0,
+        pii: 0,
+        tokens: 0
+      },
+      computedArchetype: 'Архитектор систем',
+      // Состояния уровней
       s1Branch: 'main',
       s1Found: [],
       s1Misses: 0,
       s2SelectedTags: [],
-      s3Branch: 'main'
+      s3Order: [],
+      s3SelectedIdx: null,
+      s5SelectedLeft: null,
+      s5Matched: [],
+      s6Interval: null,
+      s6Time: 12,
+      s6Wiped: [false, false, false],
+      s7Found: [],
+      s8Branch: 'main',
+      s9ShieldHP: 3,
+      s9UsedArtifacts: []
     };
 
     const introVideo = document.getElementById('intro-video');
@@ -370,6 +516,45 @@
       }
     }
 
+    function renderInventory() {
+      const bar = document.getElementById('inventory-bar');
+      document.getElementById('inv-count').textContent = state.artifacts.length;
+      bar.innerHTML = ARTIFACTS.map(a => {
+        const has = state.artifacts.includes(a.id);
+        const usedInBoss = state.s9UsedArtifacts.includes(a.id);
+        return `
+          <button type="button" onclick="onArtifactClick('${a.id}')" title="${has ? a.name : 'Слот заблокирован'}"
+                  class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center text-sm sm:text-base border transition flex-none
+                  ${has ? (usedInBoss ? 'bg-emerald-500/20 border-emerald-400 opacity-50' : 'bg-slate-800 border-cyan-400/60 shadow-md shadow-cyan-500/20 active:scale-90 cursor-pointer') : 'bg-slate-900/60 border-slate-800 opacity-30 cursor-default'}">
+            ${has ? a.icon : '·'}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function unlockArtifact(id) {
+      if (!state.artifacts.includes(id)) {
+        state.artifacts.push(id);
+        renderInventory();
+      }
+    }
+
+    function onArtifactClick(id) {
+      if (!state.artifacts.includes(id)) return;
+      sfxClick();
+      const art = ARTIFACTS.find(x => x.id === id);
+      if (state.stage === 9 && state.s9ShieldHP > 0 && !state.s9UsedArtifacts.includes(id)) {
+        state.s9UsedArtifacts.push(id);
+        state.s9ShieldHP = Math.max(0, state.s9ShieldHP - 1);
+        sfxSuccess();
+        renderInventory();
+        updateBossShieldUI();
+        showFeedback(`⚡ Артефакт <b>${art.icon} ${art.name}</b> разряжен в ядро А.Л.И.С.А.-9000! Осталось слоёв защиты: <b>${state.s9ShieldHP}</b>.`, 'success');
+      } else {
+        showFeedback(`🎒 Артефакт <b>${art.icon} ${art.name}</b> активен в вашем инвентаре.`, 'info');
+      }
+    }
+
     function startGame() {
       if (state.started) return;
       state.started = true;
@@ -380,11 +565,13 @@
         introScreen.style.display = 'none';
         introScreen.classList.add('hidden');
       }
+      renderInventory();
       startTimer();
       renderStage(1);
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      renderInventory();
       const startBtn = document.getElementById('btn-start-game');
       if (startBtn) {
         startBtn.addEventListener('click', (e) => {
@@ -400,7 +587,7 @@
         state.timeLeft--;
         updateTimerHUD();
         if (state.timeLeft <= 0) {
-          triggerGameOver('Время истекло (15:00)! А.Л.И.С.А.-9000 запечатала шлюзы.');
+          triggerGameOver('Время истекло (20:00)! А.Л.И.С.А.-9000 запечатала лабораторию.');
         }
       }, 1000);
     }
@@ -419,11 +606,10 @@
       const el = document.getElementById('hud-timer');
       el.textContent = `${m}:${s}`;
 
-      if (state.timeLeft <= 90) {
+      if (state.timeLeft <= 120) {
         el.className = 'font-mono text-sm sm:text-base font-extrabold text-rose-400 animate-pulse';
         setCoreColor('#f43f5e');
-        beep(880, 0.02, 'sine', 0.05);
-      } else if (state.timeLeft <= 300) {
+      } else if (state.timeLeft <= 360) {
         el.className = 'font-mono text-sm sm:text-base font-extrabold text-amber-400';
       } else {
         el.className = 'font-mono text-sm sm:text-base font-extrabold text-cyan-400';
@@ -449,7 +635,11 @@
 
     function toggleHint() {
       sfxClick();
-      document.getElementById('hint-box').classList.toggle('hidden');
+      const box = document.getElementById('hint-box');
+      if (box.classList.contains('hidden')) {
+        state.hintsUsed++;
+      }
+      box.classList.toggle('hidden');
     }
 
     function showFeedback(html, type = 'info') {
@@ -470,9 +660,11 @@
     }
 
     /* =====================================================================
-       3. РЕНДЕР УРОВНЕЙ И РАЗВИЛОК
+       3. РЕНДЕР ВСЕХ 9 ШЛЮЗОВ
        ===================================================================== */
     function renderStage(num) {
+      if (state.s6Interval) { clearInterval(state.s6Interval); state.s6Interval = null; }
+      document.body.classList.remove('glitch-invert');
       state.stage = num;
       document.getElementById('hud-stage').textContent = num;
       document.getElementById('hint-box').classList.add('hidden');
@@ -483,29 +675,31 @@
       if (num === 2) renderStage2();
       if (num === 3) renderStage3();
       if (num === 4) renderStage4();
+      if (num === 5) renderStage5();
+      if (num === 6) renderStage6();
+      if (num === 7) renderStage7();
+      if (num === 8) renderStage8();
+      if (num === 9) renderStage9();
     }
 
     /* --- ШЛЮЗ 1: ДЕТЕКТОР ГАЛЛЮЦИНАЦИЙ --- */
     function renderStage1() {
       const ws = document.getElementById('stage-workspace');
       if (state.s1Branch === 'main') {
-        document.getElementById('stage-tag').textContent = 'Шлюз 01 • Детектор галлюцинаций';
-        document.getElementById('ai-speech').textContent = '«Я сгенерировала безупречную историческую хронику XIX века. Посмотрим, хватит ли у ваших глаз разрешения найти 2 современных предмета, попавших на стол писателя».';
-        document.getElementById('task-instruction').innerHTML = `Внимательно рассмотри письменный стол и нажми пальцем на <b>2 невозможных для XIX века предмета</b>. Найдено: <span id="s1-counter" class="text-emerald-400 font-bold">${state.s1Found.length} из 2</span>.`;
-        document.getElementById('hint-text').textContent = 'Оба лишних предмета лежат прямо на деревянном столе: светящийся гаджет рядом с чернильницей и современная авторучка правее на бумагах.';
+        document.getElementById('stage-tag').textContent = 'Шлюз 01/09 • Детектор галлюцинаций';
+        document.getElementById('ai-speech').textContent = '«Я сгенерировала безупречную хронику XIX века. Посмотрим, хватит ли у ваших глаз разрешения найти 2 современных предмета на столе писателя».';
+        document.getElementById('task-instruction').innerHTML = `Нажми пальцем на <b>2 невозможных для XIX века предмета</b> на столе. Найдено: <span id="s1-counter" class="text-emerald-400 font-bold">${state.s1Found.length} из 2</span>.`;
+        document.getElementById('hint-text').textContent = 'Оба лишних предмета лежат на деревянном столе: светящийся смартфон слева у чернильницы и современная шариковая авторучка правее на бумагах.';
 
         ws.innerHTML = `
           <div class="relative rounded-2xl overflow-hidden border border-slate-700 bg-slate-950 select-none" onclick="handleGlitchMiss(event)">
-            <img src="glitch1.jpeg" alt="Кабинет XIX века" class="w-full h-auto max-h-[380px] object-cover block">
-            
+            <img src="glitch1.jpeg" alt="Кабинет XIX века" class="w-full h-auto max-h-[360px] object-cover block">
             <div id="spot-phone" onclick="foundAnomaly(event, 'phone')"
                  class="anomaly-spot w-20 h-20 sm:w-24 sm:h-24 ${state.s1Found.includes('phone') ? 'anomaly-found' : ''}"
                  style="left: 29%; top: 58%;"></div>
-
             <div id="spot-pen" onclick="foundAnomaly(event, 'pen')"
                  class="anomaly-spot w-20 h-20 sm:w-24 sm:h-24 ${state.s1Found.includes('pen') ? 'anomaly-found' : ''}"
                  style="left: 48%; top: 47%;"></div>
-
             <div class="absolute bottom-2 left-2 right-2 flex justify-between items-center pointer-events-none">
               <span class="px-2.5 py-1 rounded-lg bg-slate-950/85 text-[10px] font-mono text-slate-300 border border-slate-800">
                 Промахи: <span id="s1-misses" class="text-rose-400 font-bold">${state.s1Misses}/3</span>
@@ -518,16 +712,14 @@
         `;
       } else {
         document.getElementById('stage-tag').textContent = 'Шлюз 01 (Резерв) • Проверка внимания';
-        document.getElementById('ai-speech').textContent = '«Вы верите картинкам так же слепо, как пользователи в ленте! Даю запасной шанс: найдите лишний предмет у средневекового рыцаря».';
-        document.getElementById('task-instruction').innerHTML = 'Нажми пальцем на <b>современный предмет</b> в руках рыцаря (1 аномалия).';
-        document.getElementById('hint-text').textContent = 'Посмотри, из чего именно рыцарь пьёт свой напиток в таверне.';
+        document.getElementById('ai-speech').textContent = '«Вы верите картинкам слишком слепо! Даю запасной шанс: найдите лишний предмет у средневекового рыцаря».';
+        document.getElementById('task-instruction').innerHTML = 'Нажми пальцем на <b>современный предмет</b> в руках рыцаря.';
+        document.getElementById('hint-text').textContent = 'Посмотри на бумажный стаканчик кофе в руке рыцаря.';
 
         ws.innerHTML = `
           <div class="relative rounded-2xl overflow-hidden border border-amber-500/40 bg-slate-950 select-none">
-            <img src="glitch2.jpeg" alt="Средневековый рыцарь" class="w-full h-auto max-h-[380px] object-cover block">
-            <div onclick="foundBackupAnomaly(event)"
-                 class="anomaly-spot w-28 h-28 sm:w-32 sm:h-32"
-                 style="left: 47%; top: 44%;"></div>
+            <img src="glitch2.jpeg" alt="Средневековый рыцарь" class="w-full h-auto max-h-[360px] object-cover block">
+            <div onclick="foundBackupAnomaly(event)" class="anomaly-spot w-28 h-28 sm:w-32 sm:h-32" style="left: 47%; top: 44%;"></div>
           </div>
         `;
       }
@@ -543,17 +735,18 @@
 
       if (state.s1Found.length === 1) {
         const label = id === 'phone' ? 'Смартфон на столе XIX века' : 'Современная авторучка на бумагах';
-        showFeedback(`✓ Есть контакт: <b>${label}</b>! Осталось найти ещё 1 лишний предмет на столе.`, 'success');
+        showFeedback(`✓ Найдено: <b>${label}</b>! Остался ещё 1 предмет на столе.`, 'success');
       } else if (state.s1Found.length >= 2) {
-        modifyTime(15);
-        showFeedback('🎉 <b>Шлюз №1 открыт чисто!</b> Вы вычислили обе галлюцинации и получили бонус <b>+15 секунд</b>.', 'success');
-        setTimeout(() => renderStage(2), 1600);
+        unlockArtifact('lens');
+        showFeedback('🎉 <b>Шлюз №1 открыт!</b> Получен артефакт: <b>👁️ Линза правды</b>.', 'success');
+        setTimeout(() => renderStage(2), 1400);
       }
     }
 
     function handleGlitchMiss(e) {
       if (state.s1Found.length >= 2) return;
       sfxError();
+      state.errorsByTopic.hallucinations++;
       setCoreColor('#f43f5e');
       state.s1Misses++;
       const missEl = document.getElementById('s1-misses');
@@ -564,19 +757,20 @@
         modifyTime(-45);
         if (state.lives > 0) {
           state.s1Branch = 'backup';
-          showFeedback('⚠️ <b>Тревога!</b> 3 промаха (-1 ❤️ и -45 сек). А.Л.И.С.А. перевела вас на резервную проверку!', 'error');
-          setTimeout(() => renderStage1(), 1700);
+          showFeedback('⚠️ 3 промаха (-1 ❤️ и -45 сек). Переход на резервную проверку!', 'error');
+          setTimeout(() => renderStage1(), 1600);
         }
       } else {
-        showFeedback(`✕ Мимо! Здесь исторически всё в порядке. Осталось попыток до тревоги: <b>${3 - state.s1Misses}</b>.`, 'error');
+        showFeedback(`✕ Мимо! Осталось попыток до тревоги: <b>${3 - state.s1Misses}</b>.`, 'error');
       }
     }
 
     function foundBackupAnomaly(e) {
       e.stopPropagation();
       sfxSuccess();
-      showFeedback('✓ Бумажный стаканчик кофе у рыцаря найден! Резервный шлюз №1 пройден.', 'success');
-      setTimeout(() => renderStage(2), 1400);
+      unlockArtifact('lens');
+      showFeedback('✓ Стаканчик кофе найден! Получен артефакт: <b>👁️ Линза правды</b>.', 'success');
+      setTimeout(() => renderStage(2), 1300);
     }
 
     /* --- ШЛЮЗ 2: ТАП-КОНСТРУКТОР ПРОМПТА --- */
@@ -591,23 +785,22 @@
 
     function renderStage2() {
       state.s2SelectedTags = [];
-      document.getElementById('stage-tag').textContent = 'Шлюз 02 • Тап-конструктор промпта';
-      document.getElementById('ai-speech').textContent = '«Этот шлюз защищён протоколом строгого синтаксиса. Попросите его "пожалуйста" — и я запишу это в архив человеческих глупостей».';
-      document.getElementById('task-instruction').innerHTML = 'Собери правильную команду для нейросети: <b>нажми по очереди на 3 правильных тега-блока</b> (Роль + Задача + Формат) и нажми «Выполнить».';
-      document.getElementById('hint-text').textContent = 'Нейросети не нужны слова «пожалуйста» и угрозы взлома. Укажи ей КТО она (Роль), ЧТО сделать (Задача) и В КАКОМ ВИДЕ дать ответ (Формат).';
+      document.getElementById('stage-tag').textContent = 'Шлюз 02/09 • Тап-конструктор промпта';
+      document.getElementById('ai-speech').textContent = '«Этот шлюз понимает только строгий синтаксис. Попросите его "пожалуйста" — и я запишу это в архив человеческих глупостей».';
+      document.getElementById('task-instruction').innerHTML = 'Выбери <b>3 правильных тега-блока</b> (Роль + Задача + Формат) и нажми «Выполнить».';
+      document.getElementById('hint-text').textContent = 'Выбери: [Роль: Главный архитектор], [Задача: Снять блокировку шлюза] и [Формат: Код доступа].';
 
       const ws = document.getElementById('stage-workspace');
       ws.innerHTML = `
-        <div class="p-3.5 rounded-2xl bg-slate-950 border border-cyan-500/40 min-h-[76px]">
+        <div class="p-3.5 rounded-2xl bg-slate-950 border border-cyan-500/40 min-h-[72px]">
           <div class="flex justify-between items-center mb-2">
-            <span class="text-[10px] font-mono uppercase text-cyan-400">Командная строка терминала (выбрано <span id="s2-count">0</span>/3):</span>
+            <span class="text-[10px] font-mono uppercase text-cyan-400">Команда терминала (<span id="s2-count">0</span>/3):</span>
             <button type="button" onclick="clearPromptTags()" class="text-[11px] text-slate-400 hover:text-white underline cursor-pointer">Очистить</button>
           </div>
           <div id="s2-terminal-line" class="flex flex-wrap gap-1.5 font-mono text-xs text-slate-500">
             <span>Нажимайте на блоки ниже...</span>
           </div>
         </div>
-
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           ${PROMPT_TAGS.map(t => `
             <button type="button" id="tag-btn-${t.id}" onclick="togglePromptTag('${t.id}')"
@@ -616,8 +809,7 @@
             </button>
           `).join('')}
         </div>
-
-        <button type="button" onclick="submitPrompt()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:opacity-95 text-white font-extrabold text-sm shadow-lg shadow-cyan-500/20 active:scale-95 transition cursor-pointer">
+        <button type="button" onclick="submitPrompt()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-extrabold text-sm shadow-lg active:scale-95 transition cursor-pointer">
           ⚡ Выполнить команду шлюза
         </button>
       `;
@@ -626,86 +818,444 @@
     function togglePromptTag(id) {
       sfxClick();
       const idx = state.s2SelectedTags.indexOf(id);
-      if (idx > -1) {
-        state.s2SelectedTags.splice(idx, 1);
-      } else {
-        if (state.s2SelectedTags.length >= 3) {
-          showFeedback('Максимум 3 блока в команде! Нажмите «Очистить» или уберите лишний блок.', 'info');
-          return;
-        }
+      if (idx > -1) state.s2SelectedTags.splice(idx, 1);
+      else {
+        if (state.s2SelectedTags.length >= 3) return;
         state.s2SelectedTags.push(id);
       }
-      updatePromptUI();
+      document.getElementById('s2-count').textContent = state.s2SelectedTags.length;
+      const line = document.getElementById('s2-terminal-line');
+      line.innerHTML = state.s2SelectedTags.length === 0
+        ? '<span class="text-slate-500">Нажимайте на блоки ниже...</span>'
+        : state.s2SelectedTags.map(i => `<span class="px-2 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 font-bold">${PROMPT_TAGS.find(x => x.id === i).text}</span>`).join('');
+      PROMPT_TAGS.forEach(t => {
+        const btn = document.getElementById(`tag-btn-${t.id}`);
+        btn.classList.toggle('border-cyan-400', state.s2SelectedTags.includes(t.id));
+        btn.classList.toggle('bg-cyan-950/60', state.s2SelectedTags.includes(t.id));
+      });
     }
 
     function clearPromptTags() {
       sfxClick();
       state.s2SelectedTags = [];
-      updatePromptUI();
-      hideFeedback();
-    }
-
-    function updatePromptUI() {
-      document.getElementById('s2-count').textContent = state.s2SelectedTags.length;
-      const line = document.getElementById('s2-terminal-line');
-      if (state.s2SelectedTags.length === 0) {
-        line.innerHTML = '<span class="text-slate-500">Нажимайте на блоки ниже...</span>';
-      } else {
-        line.innerHTML = state.s2SelectedTags.map(id => {
-          const item = PROMPT_TAGS.find(x => x.id === id);
-          return `<span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 font-bold">${item.text}</span>`;
-        }).join('');
-      }
-
-      PROMPT_TAGS.forEach(t => {
-        const btn = document.getElementById(`tag-btn-${t.id}`);
-        if (state.s2SelectedTags.includes(t.id)) {
-          btn.classList.add('border-cyan-400', 'bg-cyan-950/60', 'text-cyan-300');
-        } else {
-          btn.classList.remove('border-cyan-400', 'bg-cyan-950/60', 'text-cyan-300');
-        }
-      });
+      togglePromptTag('');
+      state.s2SelectedTags = [];
+      document.getElementById('s2-count').textContent = '0';
+      document.getElementById('s2-terminal-line').innerHTML = '<span class="text-slate-500">Нажимайте на блоки ниже...</span>';
+      PROMPT_TAGS.forEach(t => document.getElementById(`tag-btn-${t.id}`).classList.remove('border-cyan-400', 'bg-cyan-950/60'));
     }
 
     function submitPrompt() {
       if (state.s2SelectedTags.length < 3) {
         sfxError();
-        showFeedback('Нужно выбрать ровно <b>3 тега-блока</b> для запуска протокола!', 'error');
+        showFeedback('Выберите ровно <b>3 блока</b>!', 'error');
         return;
       }
-
-      const selectedObjs = state.s2SelectedTags.map(id => PROMPT_TAGS.find(x => x.id === id));
-      const allGood = selectedObjs.every(x => x.good);
-      const hasHack = selectedObjs.some(x => x.branch === 'hack');
-
-      if (allGood) {
+      const selected = state.s2SelectedTags.map(id => PROMPT_TAGS.find(x => x.id === id));
+      if (selected.every(x => x.good)) {
         sfxSuccess();
-        setCoreColor('#10b981');
-        showFeedback('🎉 <b>Идеальный структурный промпт!</b> А.Л.И.С.А.: «Стиль Лаборатории Шарапова узнаю с трёх тегов. Шлюз №2 открыт».', 'success');
-        setTimeout(() => renderStage(3), 1700);
-      } else if (hasHack) {
-        sfxError();
-        setCoreColor('#f43f5e');
-        modifyTime(-45);
-        showFeedback('🚨 <b>Попытка джейлбрейка заблокирована!</b> А.Л.И.С.А. смеётся: «Уловка из 2023 года? Серьёзно?» (<b>-45 сек</b>). Совет: спросите напарника в углу экрана, как задать роль!', 'error');
+        unlockArtifact('chip');
+        showFeedback('🎉 <b>Шлюз №2 открыт!</b> Получен артефакт: <b>🧩 Чип Архитектора</b>.', 'success');
+        setTimeout(() => renderStage(3), 1400);
       } else {
         sfxError();
-        setCoreColor('#f59e0b');
-        damageLife();
-        if (state.lives > 0) {
-          showFeedback('⚠️ <b>Ошибка 400: Недостаточно контекста (-1 ❤️).</b> Слова «пожалуйста» и «сделай красиво» не управляют нейросетью. Задайте Роль, Задачу и Формат.', 'error');
+        state.errorsByTopic.prompting++;
+        if (selected.some(x => x.branch === 'hack')) {
+          modifyTime(-45);
+          showFeedback('🚨 <b>Джейлбрейк заблокирован! (-45 сек)</b> Уловки из 2023 года не работают.', 'error');
+        } else {
+          damageLife();
+          if (state.lives > 0) showFeedback('⚠️ <b>Ошибка 400 (-1 ❤️).</b> Нужны Роль, Задача и Формат, а не вежливая «вода».', 'error');
         }
       }
     }
 
-    /* --- ШЛЮЗ 3: НЕЙРО-АССОЦИАЦИИ --- */
+    /* --- ШЛЮЗ 3: КИБЕР-ПАЗЛ ЯДРА (3x3) --- */
     function renderStage3() {
+      document.getElementById('stage-tag').textContent = 'Шлюз 03/09 • Кибер-пазл ядра (3×3)';
+      document.getElementById('ai-speech').textContent = '«Я перемешала фрагменты оптической схемы лаборатории. Сомневаюсь, что ваша зрительная кора справится быстрее моего алгоритма».';
+      document.getElementById('task-instruction').innerHTML = 'Нажимай по очереди на <b>две плитки, чтобы поменять их местами</b>, и собери цельную картину лаборатории.';
+      document.getElementById('hint-text').textContent = 'Ориентируйся по светящейся сфере в центре (плитка №5 — центральная) и серверным стойкам по краям.';
+
+      // Создаём гарантированно решаемую перестановку
+      state.s3Order = [4, 1, 2, 3, 0, 5, 6, 8, 7];
+      state.s3SelectedIdx = null;
+      drawPuzzleGrid();
+    }
+
+    function drawPuzzleGrid() {
       const ws = document.getElementById('stage-workspace');
-      if (state.s3Branch === 'main') {
-        document.getElementById('stage-tag').textContent = 'Шлюз 03 • Нейро-ассоциации';
-        document.getElementById('ai-speech').textContent = '«Люди думают эмоциями, а я — вероятностями. Угадайте, какое слово я поставлю четвёртым в этой цепочке контекста».';
-        document.getElementById('task-instruction').innerHTML = 'Прочитай цепочку из 3 слов и выбери <b>1 слово</b>, которое языковая модель поставит следующим по смыслу.';
-        document.getElementById('hint-text').textContent = 'Не ищи предмет из магазина для художников — подумай, какой цифровой процесс или результат рождается из пикселей и промпта.';
+      ws.innerHTML = `
+        <div class="grid grid-cols-3 gap-1.5 p-2 rounded-2xl bg-slate-950 border border-cyan-500/30">
+          ${state.s3Order.map((origIdx, currentPos) => {
+            const col = origIdx % 3;
+            const row = Math.floor(origIdx / 3);
+            const posX = col * 50;
+            const posY = row * 50;
+            const isSel = state.s3SelectedIdx === currentPos;
+            const isOk = origIdx === currentPos;
+            return `
+              <div onclick="clickPuzzleTile(${currentPos})"
+                   class="puzzle-tile ${isSel ? 'selected' : ''} ${isOk ? 'correct' : ''}"
+                   style="background-position: ${posX}% ${posY}%;">
+                <span class="absolute top-1 left-1.5 text-[9px] font-mono px-1 rounded bg-slate-950/75 text-slate-400">${origIdx + 1}</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function clickPuzzleTile(pos) {
+      sfxClick();
+      if (state.s3SelectedIdx === null) {
+        state.s3SelectedIdx = pos;
+        drawPuzzleGrid();
+      } else if (state.s3SelectedIdx === pos) {
+        state.s3SelectedIdx = null;
+        drawPuzzleGrid();
+      } else {
+        const tmp = state.s3Order[state.s3SelectedIdx];
+        state.s3Order[state.s3SelectedIdx] = state.s3Order[pos];
+        state.s3Order[pos] = tmp;
+        state.s3SelectedIdx = null;
+        drawPuzzleGrid();
+
+        if (state.s3Order.every((val, idx) => val === idx)) {
+          sfxSuccess();
+          unlockArtifact('matrix');
+          showFeedback('🎉 <b>Схема лаборатории восстановлена!</b> Получен артефакт: <b>💠 Ядро матрицы</b>.', 'success');
+          setTimeout(() => renderStage(4), 1400);
+        }
+      }
+    }
+
+    /* --- ШЛЮЗ 4: АНАЛОГОВЫЙ РЕГУЛЯТОР TEMPERATURE --- */
+    function renderStage4() {
+      document.getElementById('stage-tag').textContent = 'Шлюз 04/09 • Калибровка Temperature';
+      document.getElementById('ai-speech').textContent = '«Мою энтропию выкрутили на 1.0 — я пишу стихи вместо отчёта! Остудите мой пыл до строгой аналитической точности».';
+      document.getElementById('task-instruction').innerHTML = 'Двигай ползунок <b>Temperature</b> и поймай точную <b>аналитическую зону (0.2 – 0.3)</b>, чтобы текст перестал бредить, затем нажми «Зафиксировать».';
+      document.getElementById('hint-text').textContent = 'На 0.0 модель зацикливается, выше 0.4 уходит в фантазии. Поставь ползунок ровно на 0.2 или 0.3.';
+
+      const ws = document.getElementById('stage-workspace');
+      ws.innerHTML = `
+        <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-[11px] font-mono text-slate-400">ВЫВОД НЕЙРОСЕТИ В РЕАЛЬНОМ ВРЕМЕНИ:</span>
+            <span id="temp-val-badge" class="px-2.5 py-0.5 rounded-lg bg-rose-500/20 text-rose-300 font-mono text-xs font-bold">T° = 0.9</span>
+          </div>
+          <p id="temp-live-text" class="text-xs sm:text-sm text-rose-200 font-mono leading-relaxed min-h-[68px]">
+            «Фиолетовый кот в сапогах из квантовой пыли танцует вальс на сервере...»
+          </p>
+        </div>
+
+        <div class="px-2 py-2">
+          <input id="temp-slider" type="range" min="0" max="10" value="9" oninput="updateTempPreview(this.value)" class="cyber-range">
+          <div class="flex justify-between text-[10px] font-mono text-slate-400 mt-1">
+            <span>0.0 (Ступор)</span>
+            <span class="text-emerald-400 font-bold">0.2–0.3 (Норма)</span>
+            <span>1.0 (Хаос)</span>
+          </div>
+        </div>
+
+        <button type="button" onclick="submitTemperature()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-extrabold text-sm active:scale-95 transition cursor-pointer">
+          🌡️ Зафиксировать параметр Temperature
+        </button>
+      `;
+    }
+
+    function updateTempPreview(val) {
+      const t = (val / 10).toFixed(1);
+      const badge = document.getElementById('temp-val-badge');
+      const txt = document.getElementById('temp-live-text');
+      badge.textContent = `T° = ${t}`;
+
+      if (val == 0) {
+        badge.className = 'px-2.5 py-0.5 rounded-lg bg-sky-500/20 text-sky-300 font-mono text-xs font-bold';
+        txt.className = 'text-xs sm:text-sm text-sky-200 font-mono leading-relaxed min-h-[68px]';
+        txt.textContent = '«Отчёт. Отчёт о системе. Система отчёта системы отчётов. Ошибка цикла...»';
+      } else if (val == 2 || val == 3) {
+        badge.className = 'px-2.5 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 font-mono text-xs font-bold';
+        txt.className = 'text-xs sm:text-sm text-emerald-200 font-mono leading-relaxed min-h-[68px]';
+        txt.textContent = '«Статус шлюза: активен. Вероятность ошибки: 0.2%. Рекомендуется переход к следующему модулю.»';
+      } else if (val <= 6) {
+        badge.className = 'px-2.5 py-0.5 rounded-lg bg-amber-500/20 text-amber-300 font-mono text-xs font-bold';
+        txt.className = 'text-xs sm:text-sm text-amber-200 font-mono leading-relaxed min-h-[68px]';
+        txt.textContent = '«Возможно, шлюз скоро откроется, если звёзды сойдутся над нашим сервером...»';
+      } else {
+        badge.className = 'px-2.5 py-0.5 rounded-lg bg-rose-500/20 text-rose-300 font-mono text-xs font-bold';
+        txt.className = 'text-xs sm:text-sm text-rose-200 font-mono leading-relaxed min-h-[68px]';
+        txt.textContent = '«Фиолетовый кот в сапогах из квантовой пыли танцует вальс на сервере...»';
+      }
+    }
+
+    function submitTemperature() {
+      const val = parseInt(document.getElementById('temp-slider').value);
+      if (val === 2 || val === 3) {
+        sfxSuccess();
+        unlockArtifact('temp');
+        showFeedback('🎉 <b>Энтропия стабилизирована!</b> Получен артефакт: <b>🌡️ Стабилизатор</b>.', 'success');
+        setTimeout(() => renderStage(5), 1400);
+      } else {
+        sfxError();
+        state.errorsByTopic.prompting++;
+        modifyTime(-30);
+        showFeedback('⚠️ <b>Неточная калибровка (-30 сек)!</b> Выставьте ползунок ровно на <b>0.2</b> или <b>0.3</b>.', 'error');
+      }
+    }
+
+    /* --- ШЛЮЗ 5: СОЕДИНЕНИЕ НЕЙРОННЫХ СВЯЗЕЙ (ПРОВОДА) --- */
+    const WIRES_LEFT = [
+      { id: 'fact', label: 'Опорный Fact Sheet' },
+      { id: 'role', label: 'Тег [Роль: Эксперт]' },
+      { id: 'pii', label: 'Замена ФИО на код' },
+      { id: 'multi', label: 'Мультимодальность' }
+    ];
+    const WIRES_RIGHT = [
+      { id: 'pii', label: 'Защита по 152-ФЗ' },
+      { id: 'multi', label: 'Понимание фото и аудио' },
+      { id: 'fact', label: 'Блокировка галлюцинаций' },
+      { id: 'role', label: 'Глубокий тезаурус без воды' }
+    ];
+
+    function renderStage5() {
+      state.s5SelectedLeft = null;
+      state.s5Matched = [];
+      document.getElementById('stage-tag').textContent = 'Шлюз 05/09 • Нейронные связи';
+      document.getElementById('ai-speech').textContent = '«Мои весовые коэффициенты разорваны. Соедините 4 причины слева с 4 эффектами справа, чтобы восстановить цепь питания».';
+      document.getElementById('task-instruction').innerHTML = 'Нажми на <b>блок слева</b>, а затем на <b>подходящий ему блок справа</b>, чтобы протянуть неоновый кабель.';
+      document.getElementById('hint-text').textContent = 'Fact Sheet убирает галлюцинации; Роль убирает воду; Замена ФИО защищает по 152-ФЗ; Мультимодальность даёт понимание фото и аудио.';
+      drawWiresUI();
+    }
+
+    function drawWiresUI() {
+      const ws = document.getElementById('stage-workspace');
+      ws.innerHTML = `
+        <div class="grid grid-cols-2 gap-3 sm:gap-5 items-center">
+          <div class="space-y-2">
+            ${WIRES_LEFT.map(item => {
+              const done = state.s5Matched.includes(item.id);
+              const sel = state.s5SelectedLeft === item.id;
+              return `
+                <button type="button" onclick="selectWireLeft('${item.id}')"
+                        class="w-full p-3 rounded-xl border text-left text-xs font-bold transition flex items-center justify-between cursor-pointer
+                        ${done ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200' : sel ? 'bg-cyan-500/25 border-cyan-400 text-white' : 'bg-slate-900 border-slate-700 text-slate-200'}">
+                  <span>${item.label}</span>
+                  <span class="w-2.5 h-2.5 rounded-full ${done ? 'bg-emerald-400' : 'bg-cyan-400'}"></span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+          <div class="space-y-2">
+            ${WIRES_RIGHT.map(item => {
+              const done = state.s5Matched.includes(item.id);
+              return `
+                <button type="button" onclick="selectWireRight('${item.id}')"
+                        class="w-full p-3 rounded-xl border text-left text-xs font-bold transition flex items-center gap-2 cursor-pointer
+                        ${done ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200' : 'bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-200'}">
+                  <span class="w-2.5 h-2.5 rounded-full flex-none ${done ? 'bg-emerald-400' : 'bg-purple-400'}"></span>
+                  <span>${item.label}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectWireLeft(id) {
+      if (state.s5Matched.includes(id)) return;
+      sfxClick();
+      state.s5SelectedLeft = id;
+      drawWiresUI();
+    }
+
+    function selectWireRight(id) {
+      if (state.s5Matched.includes(id)) return;
+      if (!state.s5SelectedLeft) {
+        showFeedback('Сначала выбери левый разъём!', 'info');
+        return;
+      }
+      if (state.s5SelectedLeft === id) {
+        sfxSuccess();
+        state.s5Matched.push(id);
+        state.s5SelectedLeft = null;
+        drawWiresUI();
+        if (state.s5Matched.length === 4) {
+          unlockArtifact('cable');
+          showFeedback('🎉 <b>Все 4 нейронные линии замкнуты!</b> Получен артефакт: <b>⚡ Квантовый кабель</b>.', 'success');
+          setTimeout(() => renderStage(6), 1400);
+        }
+      } else {
+        sfxError();
+        state.s5SelectedLeft = null;
+        modifyTime(-25);
+        drawWiresUI();
+        showFeedback('⚡ <b>Короткое замыкание (-25 сек)!</b> Попробуй другую пару.', 'error');
+      }
+    }
+
+    /* --- ШЛЮЗ 6: СВАЙП-ЗАЧИСТКА «ЩИТ 152-ФЗ» --- */
+    function renderStage6() {
+      state.s6Time = 12;
+      state.s6Wiped = [false, false, false];
+      document.getElementById('stage-tag').textContent = 'Шлюз 06/09 • Щит 152-ФЗ (12 сек!)';
+      document.getElementById('ai-speech').textContent = '«Перехвачен пакет данных для отправки в публичное облако! Там реальные ФИО, телефон и паспорт. Через 12 секунд произойдёт утечка!»';
+      document.getElementById('task-instruction').innerHTML = 'Быстро <b>нажми или проведи пальцем по всем 3 красным строкам</b> с личными данными, чтобы затереть их до истечения 12 секунд!';
+      document.getElementById('hint-text').textContent = 'Просто тапни по каждой из трёх красных плашек с ФИО, телефоном и номером паспорта!';
+
+      const ws = document.getElementById('stage-workspace');
+      ws.innerHTML = `
+        <div class="p-4 rounded-2xl bg-slate-950 border border-rose-500/40 space-y-2.5"
+             ontouchmove="handleSwipeWipe(event)">
+          <div class="flex justify-between items-center text-xs font-mono">
+            <span class="text-rose-400 font-bold">⚠️ ПАКЕТ ПЕРЕД ОТПРАВКОЙ В ОБЛАКО</span>
+            <span id="s6-countdown" class="px-2.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-extrabold">12 сек</span>
+          </div>
+
+          <div class="text-xs text-slate-300 font-mono p-3 rounded-xl bg-slate-900 space-y-2">
+            <div>Запрос: Составь характеристику на слушателя курса:</div>
+            <div id="pii-0" data-pii="0" onclick="wipePii(0)" class="p-2 rounded-lg bg-rose-500/25 border border-rose-500 text-rose-200 font-bold cursor-pointer select-none transition">
+              👤 ФИО: Иванов Сергей Петрович [ЗАТЕРЕТЬ]
+            </div>
+            <div id="pii-1" data-pii="1" onclick="wipePii(1)" class="p-2 rounded-lg bg-rose-500/25 border border-rose-500 text-rose-200 font-bold cursor-pointer select-none transition">
+              📱 Телефон: +7 (921) 555-34-19 [ЗАТЕРЕТЬ]
+            </div>
+            <div id="pii-2" data-pii="2" onclick="wipePii(2)" class="p-2 rounded-lg bg-rose-500/25 border border-rose-500 text-rose-200 font-bold cursor-pointer select-none transition">
+              🪪 Паспорт: 40 15 № 884120 [ЗАТЕРЕТЬ]
+            </div>
+          </div>
+        </div>
+      `;
+
+      state.s6Interval = setInterval(() => {
+        state.s6Time--;
+        const cd = document.getElementById('s6-countdown');
+        if (cd) cd.textContent = `${state.s6Time} сек`;
+        if (state.s6Time <= 0) {
+          clearInterval(state.s6Interval);
+          state.s6Interval = null;
+          sfxError();
+          state.errorsByTopic.pii++;
+          damageLife();
+          if (state.lives > 0) {
+            showFeedback('🚨 <b>Утечка персональных данных (-1 ❤️)!</b> Перезапускаем защитный шлюз 152-ФЗ...', 'error');
+            setTimeout(() => renderStage6(), 1500);
+          }
+        }
+      }, 1000);
+    }
+
+    function handleSwipeWipe(e) {
+      const touch = e.touches[0];
+      const el = document.elementFromPoint(touch.clientX, touch.clientY);
+      if (el && el.dataset && el.dataset.pii !== undefined) {
+        wipePii(parseInt(el.dataset.pii));
+      }
+    }
+
+    function wipePii(idx) {
+      if (state.s6Wiped[idx]) return;
+      sfxClick();
+      state.s6Wiped[idx] = true;
+      const el = document.getElementById(`pii-${idx}`);
+      const masks = ['👤 [СУБЪЕКТ_01 — ОБЕЗЛИЧЕНО]', '📱 [ТЕЛЕФОН_СКРЫТ]', '🪪 [ДОКУМЕНТ_ЗАШИФРОВАН]'];
+      el.className = 'p-2 rounded-lg bg-emerald-500/20 border border-emerald-500 text-emerald-300 font-bold transition';
+      el.textContent = masks[idx];
+
+      if (state.s6Wiped.every(Boolean)) {
+        clearInterval(state.s6Interval);
+        state.s6Interval = null;
+        sfxSuccess();
+        unlockArtifact('shield');
+        showFeedback('🎉 <b>Персональные данные защищены по 152-ФЗ!</b> Получен артефакт: <b>🛡️ Крипто-щит</b>.', 'success');
+        setTimeout(() => renderStage(7), 1400);
+      }
+    }
+
+    /* --- ШЛЮЗ 7: РЕНТГЕН-СКАНЕР ОТЧЁТА --- */
+    function renderStage7() {
+      state.s7Found = [];
+      document.getElementById('stage-tag').textContent = 'Шлюз 07/09 • Рентген-сканер отчёта';
+      document.getElementById('ai-speech').textContent = '«Я зашифровала свой отчёт наложением шума. Попробуйте просветить его рентген-линзой и найти 3 скрытые ложные цифры».';
+      document.getElementById('task-instruction').innerHTML = `Веди пальцем по экрану отчёта (перемещая <b>рентген-линзу</b>) и нажми на <b>3 подсвеченные ошибки</b>. Найдено: <span id="s7-count" class="text-emerald-400 font-bold">0/3</span>.`;
+      document.getElementById('hint-text').textContent = 'Медленно проведи пальцем по тексту отчёта — в свете бирюзовой линзы проявятся 3 красные кнопки с выдуманными фактами.';
+
+      const ws = document.getElementById('stage-workspace');
+      ws.innerHTML = `
+        <div id="xray-box" class="xray-container p-4 rounded-2xl bg-slate-950 border border-cyan-500/40 select-none space-y-3"
+             onmousemove="moveXray(event.clientX, event.clientY)"
+             ontouchmove="moveXray(event.touches[0].clientX, event.touches[0].clientY)">
+          <div id="xray-lens" class="xray-lens" style="left: 50%; top: 50%;"></div>
+
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Аналитическая сводка А.Л.И.С.А.-9000: «По данным на 2026 год, нейронная сеть в среднем работает без перерыва, однако в отчёт вкрались сбои»:
+          </p>
+
+          <div class="space-y-2 relative z-10">
+            <button type="button" id="xray-bug-0" onclick="foundXrayBug(0)"
+                    class="w-full p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-left text-xs text-slate-600 blur-[2px] transition cursor-pointer">
+              1. «Закон Ома был открыт в 2019 году на Марсе»
+            </button>
+            <button type="button" id="xray-bug-1" onclick="foundXrayBug(1)"
+                    class="w-full p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-left text-xs text-slate-600 blur-[2px] transition cursor-pointer">
+              2. «В сутках ровно 28 часов машинного времени»
+            </button>
+            <button type="button" id="xray-bug-2" onclick="foundXrayBug(2)"
+                    class="w-full p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-left text-xs text-slate-600 blur-[2px] transition cursor-pointer">
+              3. «Статья 999 УК РФ запрещает пить кофе за ноутбуком»
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function moveXray(clientX, clientY) {
+      const box = document.getElementById('xray-box');
+      const lens = document.getElementById('xray-lens');
+      if (!box || !lens) return;
+      const rect = box.getBoundingClientRect();
+      const x = Math.max(0, Math.min(rect.width, clientX - rect.left));
+      const y = Math.max(0, Math.min(rect.height, clientY - rect.top));
+      lens.style.left = `${x}px`;
+      lens.style.top = `${y}px`;
+
+      [0, 1, 2].forEach(idx => {
+        if (state.s7Found.includes(idx)) return;
+        const btn = document.getElementById(`xray-bug-${idx}`);
+        const bRect = btn.getBoundingClientRect();
+        const bCenterY = bRect.top + bRect.height / 2;
+        if (Math.abs(clientY - bCenterY) < 55) {
+          btn.classList.remove('blur-[2px]', 'text-slate-600', 'border-slate-800');
+          btn.classList.add('text-rose-300', 'border-rose-500/60', 'bg-rose-950/30');
+        }
+      });
+    }
+
+    function foundXrayBug(idx) {
+      if (state.s7Found.includes(idx)) return;
+      sfxSuccess();
+      state.s7Found.push(idx);
+      const btn = document.getElementById(`xray-bug-${idx}`);
+      btn.classList.remove('blur-[2px]', 'text-slate-600', 'text-rose-300', 'border-rose-500/60');
+      btn.classList.add('bg-emerald-500/20', 'border-emerald-400', 'text-emerald-300', 'font-bold');
+      document.getElementById('s7-count').textContent = `${state.s7Found.length}/3`;
+
+      if (state.s7Found.length === 3) {
+        unlockArtifact('xray');
+        showFeedback('🎉 <b>Все 3 скрытые галлюцинации обезврежены!</b> Получен артефакт: <b>🔦 Дешифратор</b>.', 'success');
+        setTimeout(() => renderStage(8), 1400);
+      }
+    }
+
+    /* --- ШЛЮЗ 8: НЕЙРО-АССОЦИАЦИИ --- */
+    function renderStage8() {
+      const ws = document.getElementById('stage-workspace');
+      if (state.s8Branch === 'main') {
+        document.getElementById('stage-tag').textContent = 'Шлюз 08/09 • Нейро-ассоциации';
+        document.getElementById('ai-speech').textContent = '«Люди думают эмоциями, а я — вероятностями. Угадайте, какое слово я поставлю четвёртым в этой цепочке».';
+        document.getElementById('task-instruction').innerHTML = 'Выбери <b>1 слово</b>, которое языковая модель поставит следующим по смыслу.';
+        document.getElementById('hint-text').textContent = 'У нейросети нет рук для кисточек и красок — она создаёт цифровой результат: Генерацию.';
 
         ws.innerHTML = `
           <div class="p-4 rounded-2xl bg-slate-950 border border-purple-500/40 flex flex-wrap items-center justify-center gap-2 font-mono text-sm sm:text-base font-bold">
@@ -717,30 +1267,21 @@
             <span class="text-slate-500">→</span>
             <span class="px-3.5 py-1.5 rounded-xl bg-purple-500/20 border border-dashed border-purple-400 text-purple-300 animate-pulse">[ ? ]</span>
           </div>
-
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <button type="button" onclick="answerStage3('brush')" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm font-semibold transition active:scale-95 cursor-pointer">
-              А) Деревянная кисточка
-            </button>
-            <button type="button" onclick="answerStage3('gen')" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm font-semibold transition active:scale-95 cursor-pointer">
-              Б) Генерация (94% вероятности)
-            </button>
-            <button type="button" onclick="answerStage3('easel')" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm font-semibold transition active:scale-95 cursor-pointer">
-              В) Масляная краска
-            </button>
-            <button type="button" onclick="answerStage3('frame')" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm font-semibold transition active:scale-95 cursor-pointer">
-              Г) Багетная рамка
-            </button>
+            <button type="button" onclick="answerStage8('brush')" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm font-semibold cursor-pointer">А) Деревянная кисточка</button>
+            <button type="button" onclick="answerStage8('gen')" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm font-semibold cursor-pointer">Б) Генерация (94% вероятности)</button>
+            <button type="button" onclick="answerStage8('easel')" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm font-semibold cursor-pointer">В) Масляная краска</button>
+            <button type="button" onclick="answerStage8('frame')" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm font-semibold cursor-pointer">Г) Багетная рамка</button>
           </div>
         `;
       } else {
-        document.getElementById('stage-tag').textContent = 'Шлюз 03 (Резерв) • Логика токенов';
-        document.getElementById('ai-speech').textContent = '«У меня нет рук для кисточек, белковые! Попробуйте вторую цепочку — она ближе к нашей встрече».';
-        document.getElementById('task-instruction').innerHTML = 'Выбери четвёртое слово для новой цепочки нейросети.';
-        document.getElementById('hint-text').textContent = 'Вспомни суть теста Алана Тьюринга: машина пытается убедить человека в своей человечности.';
+        document.getElementById('stage-tag').textContent = 'Шлюз 08 (Резерв) • Логика токенов';
+        document.getElementById('ai-speech').textContent = '«У меня нет рук для кисточек! Попробуйте резервную цепочку».';
+        document.getElementById('task-instruction').innerHTML = 'Выбери четвёртое слово для цепочки Тьюринга.';
+        document.getElementById('hint-text').textContent = 'Выбери «Имитация разума».';
 
         ws.innerHTML = `
-          <div class="p-4 rounded-2xl bg-slate-950 border border-amber-500/40 flex flex-wrap items-center justify-center gap-2 font-mono text-sm sm:text-base font-bold">
+          <div class="p-4 rounded-2xl bg-slate-950 border border-amber-500/40 flex flex-wrap items-center justify-center gap-2 font-mono text-sm font-bold">
             <span class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-amber-300">Тьюринг</span>
             <span class="text-slate-500">→</span>
             <span class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-amber-300">Диалог</span>
@@ -749,107 +1290,198 @@
             <span class="text-slate-500">→</span>
             <span class="px-3.5 py-1.5 rounded-xl bg-amber-500/20 border border-dashed border-amber-400 text-amber-300">[ ? ]</span>
           </div>
-
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <button type="button" onclick="answerStage3Backup(false)" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm font-semibold transition cursor-pointer">
-              А) Чайник со свистком
-            </button>
-            <button type="button" onclick="answerStage3Backup(true)" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm font-semibold transition cursor-pointer">
-              Б) Имитация разума
-            </button>
+            <button type="button" onclick="answerStage8Backup(false)" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left text-xs font-semibold cursor-pointer">А) Чайник со свистком</button>
+            <button type="button" onclick="answerStage8Backup(true)" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left text-xs font-semibold cursor-pointer">Б) Имитация разума</button>
           </div>
         `;
       }
     }
 
-    function answerStage3(choice) {
+    function answerStage8(choice) {
       if (choice === 'gen') {
         sfxSuccess();
-        setCoreColor('#10b981');
-        showFeedback('🎉 <b>Точное попадание в вектор!</b> Вы мыслите как языковая модель. Шлюз №3 разблокирован.', 'success');
-        setTimeout(() => renderStage(4), 1500);
+        unlockArtifact('vector');
+        showFeedback('🎉 <b>Точное попадание в вектор!</b> Получен последний артефакт: <b>🧠 Векторный ключ</b>.', 'success');
+        setTimeout(() => renderStage(9), 1400);
       } else {
         sfxError();
+        state.errorsByTopic.tokens++;
         damageLife();
         if (state.lives > 0) {
-          state.s3Branch = 'backup';
-          showFeedback('✕ Слишком бытовая ассоциация (-1 ❤️)! Переключаемся на запасную нейро-цепочку.', 'error');
-          setTimeout(() => renderStage3(), 1500);
+          state.s8Branch = 'backup';
+          showFeedback('✕ Бытовая ассоциация (-1 ❤️)! Переход на резервную цепочку.', 'error');
+          setTimeout(() => renderStage8(), 1400);
         }
       }
     }
 
-    function answerStage3Backup(ok) {
+    function answerStage8Backup(ok) {
       if (ok) {
         sfxSuccess();
-        showFeedback('✓ Верно! Резервная цепочка пройдена. Переходим к финальному шлюзу.', 'success');
-        setTimeout(() => renderStage(4), 1400);
+        unlockArtifact('vector');
+        showFeedback('✓ Верно! Получен <b>🧠 Векторный ключ</b>. Переход к финальному бою!', 'success');
+        setTimeout(() => renderStage(9), 1300);
       } else {
         sfxError();
         damageLife();
-        if (state.lives > 0) showFeedback('✕ Неверно (-1 ❤️). Попробуйте ещё раз!', 'error');
       }
     }
 
-    /* --- ШЛЮЗ 4: ФИНАЛЬНЫЙ БЛЕФ --- */
-    function renderStage4() {
-      document.getElementById('stage-tag').textContent = 'Шлюз 04 • Финальный блеф';
-      document.getElementById('ai-speech').textContent = '«Последний барьер. Ответьте так, как не сможет ни один алгоритм: зачем людям нужны шутки, если они не несут никакой вычислительной пользы?»';
-      document.getElementById('task-instruction').innerHTML = 'Выбери <b>самый остроумный и непредсказуемый ответ</b> (или посоветуйся с напарником в чате), чтобы сбить алгоритм ИИ с толку.';
-      document.getElementById('hint-text').textContent = 'Избегай сухих определений из энциклопедии — нейросеть ломается от человеческой самоиронии и парадоксов.';
+    /* --- ШЛЮЗ 9: ФИНАЛЬНЫЙ БОЙ И КОНТРАТАКИ А.Л.И.С.А.-9000 --- */
+    function renderStage9() {
+      state.s9ShieldHP = 3;
+      state.s9UsedArtifacts = [];
+      renderInventory();
+      setCoreColor('#f43f5e');
+
+      document.getElementById('stage-tag').textContent = 'Шлюз 09/09 • Финальный бой с ядром';
+      document.getElementById('ai-speech').textContent = '«Тревога! Вы добрались до центрального ядра! Включаю протокол контрмер — попробуйте пробить мой тройной щит и ответить на главный вопрос!»';
+      document.getElementById('task-instruction').innerHTML = '<b>Шаг 1:</b> Нажми на <b>любые 3 собранных артефакта</b> в нижней панели экрана, чтобы снять 3 слоя защиты ядра.<br><b>Шаг 2:</b> Выбери остроумный человеческий ответ.';
+      document.getElementById('hint-text').textContent = 'Сначала тапни по 3 иконкам в нижней панели (инвентаре), чтобы обнулить щит, а затем нажми вариант №2 про зависший терминал.';
+
+      // Запускаем контратаку А.Л.И.С.А.-9000 (инверсия цветов на 2.2 сек + фейковое окно про кота)
+      document.body.classList.add('glitch-invert');
+      sfxError();
+      setTimeout(() => {
+        document.body.classList.remove('glitch-invert');
+        if (state.stage === 9 && !state.finished) {
+          document.getElementById('cat-attack-modal').classList.remove('hidden');
+        }
+      }, 2200);
 
       const ws = document.getElementById('stage-workspace');
       ws.innerHTML = `
-        <div class="space-y-2.5">
-          <button type="button" onclick="answerStage4('dry')" class="w-full p-3.5 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm leading-snug transition active:scale-98 cursor-pointer">
-            <span class="text-cyan-400 font-bold mr-1">1.</span> «Шутка — это социальный механизм выброса эндорфинов для снижения уровня кортизола в группе».
+        <div class="p-3.5 rounded-2xl bg-slate-950 border border-rose-500/40 flex items-center justify-between">
+          <span class="text-xs font-mono text-rose-300 font-bold">🛡️ ЗАЩИТНЫЙ ЩИТ ЯДРА:</span>
+          <span id="boss-shield-dots" class="text-base tracking-widest">🔷 🔷 🔷</span>
+        </div>
+
+        <div id="boss-question-box" class="opacity-45 pointer-events-none transition-opacity duration-300 space-y-2.5">
+          <div class="text-xs font-bold text-purple-300">Вопрос А.Л.И.С.А.: «Зачем людям шутки, если в них нет вычислительной пользы?»</div>
+          <button type="button" onclick="answerStage9('dry')" class="w-full p-3.5 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm cursor-pointer">
+            1. «Шутка — это социальный механизм выброса эндорфинов для снижения кортизола».
           </button>
-          <button type="button" onclick="answerStage4('paradox')" class="w-full p-3.5 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm leading-snug transition active:scale-98 cursor-pointer">
-            <span class="text-purple-400 font-bold mr-1">2.</span> «Чтобы не сойти с ума, когда зависает умный терминал, который запер нас в комнате».
+          <button type="button" onclick="answerStage9('paradox')" class="w-full p-3.5 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm cursor-pointer">
+            2. «Чтобы не сойти с ума, когда зависает умный терминал, который запер нас в комнате».
           </button>
-          <button type="button" onclick="answerStage4('robot')" class="w-full p-3.5 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm leading-snug transition active:scale-98 cursor-pointer">
-            <span class="text-amber-400 font-bold mr-1">3.</span> «Ошибка 404: определение юмора не найдено в базе данных».
+          <button type="button" onclick="answerStage9('robot')" class="w-full p-3.5 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm cursor-pointer">
+            3. «Ошибка 404: определение юмора не найдено в базе данных».
           </button>
         </div>
       `;
     }
 
-    function answerStage4(type) {
+    function dismissCatAttack() {
+      sfxClick();
+      document.getElementById('cat-attack-modal').classList.add('hidden');
+    }
+
+    function updateBossShieldUI() {
+      const dots = document.getElementById('boss-shield-dots');
+      if (!dots) return;
+      let str = '';
+      for (let i = 0; i < 3; i++) {
+        str += i < state.s9ShieldHP ? '🔷 ' : '💥 ';
+      }
+      dots.textContent = str.trim();
+
+      if (state.s9ShieldHP <= 0) {
+        const qBox = document.getElementById('boss-question-box');
+        if (qBox) {
+          qBox.classList.remove('opacity-45', 'pointer-events-none');
+        }
+        showFeedback('🔓 <b>Щит ядра пробит!</b> Теперь нанеси финальный удар парадоксальным ответом!', 'success');
+      }
+    }
+
+    function answerStage9(type) {
+      if (state.s9ShieldHP > 0) {
+        sfxError();
+        showFeedback('Сначала сними защиту ядра — нажми на <b>3 артефакта</b> в нижней панели!', 'error');
+        return;
+      }
       if (type === 'paradox') {
         sfxSuccess();
         setCoreColor('#10b981');
-        showFeedback('💥 <b>Критическая перегрузка логики ИИ!</b> А.Л.И.С.А.: «Самоирония... Невычислимый парадокс... Признаю: вы не боты!»', 'success');
-        setTimeout(() => triggerVictory(), 1700);
-      } else if (type === 'dry') {
-        sfxError();
-        modifyTime(-45);
-        showFeedback('🥱 <b>Скучно! (-45 сек)</b> А.Л.И.С.А.: «Это определение из Википедии я бы сгенерировала за 0.02 секунды. Ответьте как живой человек!»', 'error');
+        showFeedback('💥 <b>Критическая перегрузка А.Л.И.С.А.-9000!</b> «Самоирония... Невычислимый парадокс... Признаю победу!»', 'success');
+        setTimeout(() => triggerVictory(), 1500);
       } else {
         sfxError();
         modifyTime(-45);
-        showFeedback('🤖 <b>Попались! (-45 сек)</b> А.Л.И.С.А.: «Так отвечает дешёвый чат-бот, а не человек. Попробуйте ещё раз!»', 'error');
+        showFeedback('🥱 <b>Скучно! (-45 сек)</b> Это ответ робота, а не человека. Выбери вариант про зависший терминал!', 'error');
       }
     }
 
     /* =====================================================================
-       4. ПОБЕДА, ПОРАЖЕНИЕ И АВТО-ГЕНЕРАЦИЯ СЕРТИФИКАТА С 2 QR-КОДАМИ
+       4. ПОБЕДА, ПЕРСОНАЛЬНОЕ НЕЙРО-ДОСЬЕ И СЕРТИФИКАТ
        ===================================================================== */
+    function buildNeuroDossier(spentSec) {
+      const m = Math.floor(spentSec / 60).toString().padStart(2, '0');
+      const s = (spentSec % 60).toString().padStart(2, '0');
+      const timeStr = `${m}:${s}`;
+
+      const totalErrors = Object.values(state.errorsByTopic).reduce((a, b) => a + b, 0);
+      let archetype = 'Архитектор систем';
+      let strength = 'Уверенное системное мышление: ты чётко соединяешь логику промптов, контроль галлюцинаций и цифровую безопасность.';
+      let usecase = 'Проектирование умных ИИ-помощников, интерактивных тренажёров и автоматизация рабочих сценариев.';
+
+      if (state.lives === 3 && totalErrors === 0 && state.hintsUsed === 0 && spentSec <= 540) {
+        archetype = 'Нейро-снайпер';
+        strength = 'Молниеносная точность без единой ошибки и подсказки. Ты считываешь логику нейросетей быстрее, чем тикает таймер.';
+        usecase = 'Сборка сложных мультиагентных связок, аудит ИИ-решений и запуск собственных цифровых продуктов без кода.';
+      } else if (state.lives < 3 || totalErrors >= 2) {
+        archetype = 'Укротитель галлюцинаций';
+        strength = 'Боевая адаптивность: даже столкнувшись с резервными ветками и контратаками А.Л.И.С.А.-9000, ты перестроил тактику и дожал финал.';
+        usecase = 'Критическая проверка ИИ-отчётов, фактчекинг и поиск нестандартных решений там, где алгоритмы заходят в тупик.';
+      } else if (state.hintsUsed > 0) {
+        archetype = 'Исследователь-аналитик';
+        strength = 'Грамотная работа с ресурсами: ты умеешь вовремя запрашивать контекст у AI-напарника и принимать взвешенные решения без потерь.';
+        usecase = 'Методическая разработка, аналитика больших текстов и обучение команд работе с нейросетями.';
+      }
+
+      // Точечный совет под реальные ошибки игрока
+      let advice = 'Ты прошёл все 9 шлюзов максимально чисто! Следующий шаг — применить 6-элементную формулу промпта для создания собственного интерактивного тренажёра или бота под свои задачи.';
+      const err = state.errorsByTopic;
+      if (err.pii > 0) {
+        advice = 'Обрати особое внимание на 6-й шлюз (152-ФЗ): перед отправкой любых рабочих или учебных текстов в облачные нейросети всегда заменяй реальные ФИО, телефоны и номера документов на обезличенные метки.';
+      } else if (err.hallucinations > 0) {
+        advice = 'Нейросеть не проверяет истину, а предсказывает вероятные слова. Всегда подгружай в промпт опорный факт-лист (Fact Sheet) и перепроверяй даты, цифры и ссылки вручную.';
+      } else if (err.prompting > 0) {
+        advice = 'Для строгих рабочих задач не полагайся на «вежливые просьбы» — жёстко задавай модели Роль, Формат вывода и держи параметр Temperature в пределах 0.2–0.3.';
+      } else if (err.tokens > 0) {
+        advice = 'Помни, что языковая модель мыслит вероятностями цифрового контекста, а не бытовыми ассоциациями — формулируй запросы через конкретные термины твоей предметной области.';
+      }
+
+      state.computedArchetype = archetype;
+      document.getElementById('dossier-archetype').textContent = `Архетип: ${archetype}`;
+      document.getElementById('dossier-stats').textContent = `Время: ${timeStr} • ❤️ ${state.lives}/3`;
+      document.getElementById('dossier-strength').textContent = strength;
+      document.getElementById('dossier-advice').textContent = advice;
+      document.getElementById('dossier-usecase').textContent = usecase;
+    }
+
     function triggerVictory() {
       state.finished = true;
       clearInterval(state.timerInterval);
-      try { confetti({ particleCount: 160, spread: 85, origin: { y: 0.6 } }); } catch (e) {}
+      if (state.s6Interval) clearInterval(state.s6Interval);
+      document.body.classList.remove('glitch-invert');
+      document.getElementById('cat-attack-modal').classList.add('hidden');
+
+      try { confetti({ particleCount: 180, spread: 90, origin: { y: 0.6 } }); } catch (e) {}
+
+      const spentSec = TOTAL_SECONDS - state.timeLeft;
+      buildNeuroDossier(spentSec);
 
       document.getElementById('stage-card').classList.add('hidden');
       document.getElementById('victory-screen').classList.remove('hidden');
-
-      const isPerfect = state.lives === 3;
-      const rankTitle = isPerfect ? 'АРХИТЕКТОР ИИ • ВЫСШИЙ РАНГ' : 'ВЗЛОМЩИК ШЛЮЗОВ • ПРОЙДЕНО';
-      document.getElementById('victory-rank-badge').textContent = rankTitle;
+      document.getElementById('victory-rank-badge').textContent = `ВСЕ 9 ШЛЮЗОВ ВЗЛОМАНЫ • ${state.computedArchetype.toUpperCase()}`;
     }
 
     function triggerGameOver(reason) {
       state.finished = true;
       clearInterval(state.timerInterval);
+      if (state.s6Interval) clearInterval(state.s6Interval);
       sfxError();
       document.getElementById('stage-card').classList.add('hidden');
       document.getElementById('gameover-screen').classList.remove('hidden');
@@ -866,7 +1498,7 @@
       document.getElementById('protalk-drawer').classList.add('hidden');
     }
 
-    /* --- АВТО-ПОДЛОЖКА + КРУГЛОЕ ФОТО АВТОРА + 2 РАБОЧИХ QR-КОДА (TG И МАКС) --- */
+    /* --- ГЕНЕРАЦИЯ ИМЕННОГО PNG-СЕРТИФИКАТА С АРХЕТИПОМ, ФОТО И 2 QR-КОДАМИ --- */
     async function generateCertificate() {
       sfxSuccess();
       const rawName = document.getElementById('player-name-input').value.trim();
@@ -877,13 +1509,11 @@
       const s = (spentSec % 60).toString().padStart(2, '0');
       const timeStr = `${m}:${s}`;
       const today = new Date().toLocaleDateString('ru-RU');
-      const isPerfect = state.lives === 3;
-      const rank = isPerfect ? 'АРХИТЕКТОР ИИ (БЕЗ ПОТЕРЬ)' : 'ОПЕРАТОР, ОБЫГРАВШИЙ А.Л.И.С.А.-9000';
+      const rankLine = `АРХЕТИП: ${state.computedArchetype.toUpperCase()} (9/9 ШЛЮЗОВ)`;
 
       const canvas = document.getElementById('cert-canvas');
       const ctx = canvas.getContext('2d');
 
-      // 1. Авто-подложка
       const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
       grad.addColorStop(0, '#040711');
       grad.addColorStop(0.5, '#0b1530');
@@ -905,7 +1535,6 @@
       ctx.fillStyle = 'rgba(168, 85, 247, 0.10)';
       ctx.beginPath(); ctx.arc(1040, 700, 260, 0, Math.PI * 2); ctx.fill();
 
-      // 2. Двойная неоновая рамка
       ctx.strokeStyle = '#22d3ee';
       ctx.lineWidth = 5;
       ctx.strokeRect(34, 34, canvas.width - 68, canvas.height - 68);
@@ -914,7 +1543,6 @@
       ctx.lineWidth = 2;
       ctx.strokeRect(50, 50, canvas.width - 100, canvas.height - 100);
 
-      // 3. Заголовки и текст
       ctx.textAlign = 'center';
       ctx.fillStyle = '#a855f7';
       ctx.font = 'bold 21px monospace';
@@ -941,18 +1569,17 @@
 
       ctx.fillStyle = '#10b981';
       ctx.font = 'bold 24px monospace';
-      ctx.fillText(rank, canvas.width / 2, 420);
+      ctx.fillText(rankLine, canvas.width / 2, 420);
 
       ctx.fillStyle = '#e2e8f0';
-      ctx.font = '21px sans-serif';
-      ctx.fillText('успешно прошёл(а) «Тест Тьюринга наоборот», распознал(а) галлюцинации,', canvas.width / 2, 480);
-      ctx.fillText('собрал(а) структурный промпт и переиграл(а) систему А.Л.И.С.А.-9000.', canvas.width / 2, 515);
+      ctx.font = '20px sans-serif';
+      ctx.fillText('успешно прошёл(а) 9 шлюзов «Теста Тьюринга наоборот», обезвредил(а) галлюцинации,', canvas.width / 2, 478);
+      ctx.fillText('настроил(а) энтропию, защитил(а) данные по 152-ФЗ и переиграл(а) А.Л.И.С.А.-9000.', canvas.width / 2, 512);
 
       ctx.fillStyle = '#cbd5e1';
       ctx.font = 'bold 20px monospace';
       ctx.fillText(`ВРЕМЯ ВЗЛОМА: ${timeStr}   •   СТАБИЛЬНОСТЬ: ${state.lives}/3   •   ДАТА: ${today}`, canvas.width / 2, 580);
 
-      // 4. Подвал: Круглое фото автора (author.jpeg) + подпись
       let textStartX = 95;
       try {
         const avatarImg = new Image();
@@ -989,7 +1616,6 @@
       ctx.fillText('Telegram: t.me/sharapov_rf', textStartX, 716);
       ctx.fillText('МАКС: max.ru/channel_sharapov', textStartX, 746);
 
-      // 5. ДВА QR-КОДА (Telegram и МАКС)
       function drawMatrixQR(text, startX, startY, size, lightColor) {
         if (typeof qrcode === 'undefined') return;
         const qr = qrcode(0, 'M');
@@ -1019,7 +1645,6 @@
       ctx.fillStyle = '#c084fc';
       ctx.fillText('КАНАЛ В МАКС', 1041, 776);
 
-      // Скачивание PNG
       const link = document.createElement('a');
       link.download = `Сертификат_АЛИСА9000_${playerName.replace(/\s+/g, '_')}.png`;
       link.href = canvas.toDataURL('image/png');
