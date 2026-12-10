@@ -110,7 +110,6 @@
       to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
     }
 
-    /* Плитки кибер-пазла 3x3 */
     .puzzle-tile {
       aspect-ratio: 16 / 10;
       background-image: url('bg_lab.jpeg');
@@ -130,7 +129,6 @@
       border-color: rgba(16, 185, 129, 0.7);
     }
 
-    /* Слайдер Temperature */
     input[type=range].cyber-range {
       -webkit-appearance: none;
       width: 100%;
@@ -150,7 +148,6 @@
       cursor: pointer;
     }
 
-    /* Рентген-сканер */
     .xray-container {
       position: relative;
       overflow: hidden;
@@ -271,16 +268,35 @@
       <div id="feedback-banner" class="hidden mt-4 p-3.5 rounded-2xl text-xs sm:text-sm font-medium leading-relaxed"></div>
     </div>
 
-    <!-- ЭКРАН ПОБЕДЫ: НЕЙРО-ДОСЬЕ + СЕРТИФИКАТ -->
+    <!-- ЭКРАН ПОБЕДЫ: ВИДЕО-АВАТАР + НЕЙРО-ДОСЬЕ + СЕРТИФИКАТ -->
     <div id="victory-screen" class="hidden glass-panel rounded-3xl p-5 sm:p-7">
-      <div class="text-center mb-5">
-        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-3xl mb-2">
-          🏆
-        </div>
+      <div class="text-center mb-4">
         <div id="victory-rank-badge" class="text-xs font-mono uppercase tracking-widest text-emerald-400 font-bold">
           ВСЕ 10 ШЛЮЗОВ ВЗЛОМАНЫ
         </div>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Система А.Л.И.С.А.-9000 повержена!</h2>
+      </div>
+
+      <!-- ВИДЕО-ОБРАЩЕНИЕ ЦИФРОВОГО АВАТАРА АВТОРА (outro_avatar.mp4) -->
+      <div id="outro-video-box" class="mb-5 rounded-2xl overflow-hidden border border-cyan-500/40 bg-slate-950 shadow-xl">
+        <div class="px-3 py-1.5 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between">
+          <span class="text-[10px] font-mono uppercase tracking-wider text-cyan-300 font-bold">🎬 Прямое включение • Антон Шарапов</span>
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        </div>
+        <video id="outro-video" class="w-full max-h-[260px] object-contain bg-black block" playsinline controls poster="author.jpeg">
+          <source src="outro_avatar.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <!-- ЗАГЛУШКА, ЕСЛИ outro_avatar.mp4 ЕЩЁ НЕ ЗАГРУЖЕН -->
+      <div id="outro-fallback-card" class="hidden mb-5 p-3.5 rounded-2xl bg-slate-950/90 border border-cyan-500/30 flex items-center gap-3.5 text-left">
+        <img src="author.jpeg" alt="Антон Шарапов" class="w-14 h-14 rounded-full object-cover border-2 border-cyan-400 flex-none" onerror="this.style.display='none'">
+        <div>
+          <div class="text-[10px] font-mono uppercase text-cyan-400 font-bold">Сообщение из Лаборатории</div>
+          <p class="text-xs sm:text-sm text-slate-200 leading-snug mt-0.5">
+            «Отличная работа! Ты прошёл все 10 шлюзов. Изучи своё персональное нейро-досье и скачай именной сертификат ниже».
+          </p>
+        </div>
       </div>
 
       <!-- ПЕРСОНАЛЬНОЕ НЕЙРО-ДОСЬЕ И АНАЛИТИКА -->
@@ -480,7 +496,6 @@
         tokens: 0
       },
       computedArchetype: 'Архитектор систем',
-      // Уровни
       s1Branch: 'main',
       s1Found: [],
       s1Misses: 0,
@@ -494,27 +509,33 @@
       s6Wiped: [false, false, false],
       s7Found: [],
       s8Branch: 'main',
-      // Мини-шутер (шлюз 9)
       shooterAnimId: null,
       shooterActive: false,
-      // Финал (шлюз 10)
       s10ShieldHP: 3,
       s10UsedArtifacts: []
     };
 
+    // Обработка фолбэков для intro.mp4 и outro_avatar.mp4
     const introVideo = document.getElementById('intro-video');
     if (introVideo) {
-      introVideo.addEventListener('error', () => {
+      const showIntroFallback = () => {
         introVideo.classList.add('hidden');
         document.getElementById('intro-fallback').classList.remove('hidden');
-      });
+      };
+      introVideo.addEventListener('error', showIntroFallback);
       const srcEl = introVideo.querySelector('source');
-      if (srcEl) {
-        srcEl.addEventListener('error', () => {
-          introVideo.classList.add('hidden');
-          document.getElementById('intro-fallback').classList.remove('hidden');
-        });
-      }
+      if (srcEl) srcEl.addEventListener('error', showIntroFallback);
+    }
+
+    const outroVideo = document.getElementById('outro-video');
+    if (outroVideo) {
+      const showOutroFallback = () => {
+        document.getElementById('outro-video-box').classList.add('hidden');
+        document.getElementById('outro-fallback-card').classList.remove('hidden');
+      };
+      outroVideo.addEventListener('error', showOutroFallback);
+      const outSrc = outroVideo.querySelector('source');
+      if (outSrc) outSrc.addEventListener('error', showOutroFallback);
     }
 
     function renderInventory() {
@@ -1336,7 +1357,7 @@
       }
     }
 
-    /* --- ШЛЮЗ 9: АРКАДНАЯ МИНИ-ИГРА (СТРЕЛЯЛКА «ОТСТРЕЛ ГАЛЛЮЦИНАЦИЙ») --- */
+    /* --- ШЛЮЗ 9: АРКАДНАЯ МИНИ-ИГРА (СТРЕЛЯЛКА) --- */
     function renderStage9Shooter() {
       document.getElementById('stage-tag').textContent = 'Шлюз 09/10 • Аркадный брандмауэр';
       document.getElementById('ai-speech').textContent = '«Вы слишком близко к ядру! Я выпустила рой цифровых багов и фейков. Пробейте себе дорогу бластером!»';
@@ -1381,13 +1402,11 @@
         if (!state.shooterActive || state.stage !== 9) return;
         frame++;
 
-        // Авто-огонь каждые 14 кадров
         if (frame % 14 === 0) {
           bullets.push({ x: shipX, y: canvas.height - 42, vy: -9 });
           sfxLaser();
         }
 
-        // Спавн врагов и бомб
         if (frame % 32 === 0) {
           const isBomb = Math.random() < 0.24;
           enemies.push({
@@ -1399,11 +1418,9 @@
           });
         }
 
-        // Фон космоса
         ctx.fillStyle = '#040711';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        // Звёзды-частицы фона
         ctx.fillStyle = 'rgba(34, 211, 238, 0.25)';
         for (let i = 0; i < 18; i++) {
           const sx = (i * 97 + frame * 0.4) % canvas.width;
@@ -1411,7 +1428,6 @@
           ctx.fillRect(sx, sy, 2, 2);
         }
 
-        // Пули
         ctx.fillStyle = '#22d3ee';
         for (let i = bullets.length - 1; i >= 0; i--) {
           const b = bullets[i];
@@ -1420,7 +1436,6 @@
           if (b.y < -15) bullets.splice(i, 1);
         }
 
-        // Враги и столкновения
         ctx.font = '26px sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
@@ -1430,7 +1445,6 @@
           en.y += en.vy;
           ctx.fillText(en.icon, en.x, en.y);
 
-          // Проверка попадания пули
           let hit = false;
           for (let j = bullets.length - 1; j >= 0; j--) {
             const b = bullets[j];
@@ -1443,7 +1457,6 @@
 
           if (hit) {
             if (en.isBomb) {
-              // Сбил бомбу — небольшой штраф щита
               sfxError();
               shipHP--;
               document.getElementById('shooter-hp').textContent = Math.max(0, shipHP);
@@ -1459,7 +1472,6 @@
             continue;
           }
 
-          // Столкновение с кораблём игрока
           if (Math.abs(en.x - shipX) < 28 && en.y > canvas.height - 52 && en.y < canvas.height - 10) {
             enemies.splice(i, 1);
             if (en.isBomb) {
@@ -1473,7 +1485,6 @@
           if (en.y > canvas.height + 25) enemies.splice(i, 1);
         }
 
-        // Искры взрывов
         ctx.fillStyle = '#10b981';
         for (let i = particles.length - 1; i >= 0; i--) {
           const pt = particles[i];
@@ -1484,7 +1495,6 @@
           if (pt.life <= 0) particles.splice(i, 1);
         }
 
-        // Корабль игрока (неоновый истребитель)
         ctx.save();
         ctx.translate(shipX, canvas.height - 26);
         ctx.fillStyle = '#22d3ee';
@@ -1501,7 +1511,6 @@
         ctx.fill();
         ctx.restore();
 
-        // Проверка поражения щита корабля
         if (shipHP <= 0) {
           stopShooter();
           modifyTime(-30);
@@ -1510,7 +1519,6 @@
           return;
         }
 
-        // Проверка победы (15 сбитых глюков)
         if (score >= 15) {
           stopShooter();
           sfxSuccess();
@@ -1671,6 +1679,11 @@
       document.getElementById('stage-card').classList.add('hidden');
       document.getElementById('victory-screen').classList.remove('hidden');
       document.getElementById('victory-rank-badge').textContent = `ВСЕ 10 ШЛЮЗОВ ВЗЛОМАНЫ • ${state.computedArchetype.toUpperCase()}`;
+
+      // Плавный запуск видео-обращения автора (если браузер разрешает)
+      if (outroVideo && !document.getElementById('outro-video-box').classList.contains('hidden')) {
+        outroVideo.play().catch(() => {});
+      }
     }
 
     function triggerGameOver(reason) {
