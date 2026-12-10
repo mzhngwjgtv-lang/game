@@ -6,7 +6,7 @@
   <title>Тест Тьюринга наоборот: Взлом А.Л.И.С.А.-9000 | Антон Шарапов</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <style>
     :root {
       --bg-dark: #040711;
@@ -233,7 +233,7 @@
 
       <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-cyan-500/30 max-w-md mx-auto mb-6 text-left">
         <label class="block text-xs font-bold text-cyan-300 uppercase tracking-wider mb-1.5">
-          📜 Получить именной сертификат (PNG с QR-кодами):
+          📜 Получить именной сертификат (PNG с двумя QR-кодами):
         </label>
         <input id="player-name-input" type="text" placeholder="Введите Имя и Фамилию" maxlength="42"
                class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white font-semibold mb-3">
@@ -392,7 +392,6 @@
       renderStage(1);
     }
 
-    // Гарантированная привязка кнопки старта после загрузки DOM
     document.addEventListener('DOMContentLoaded', () => {
       const startBtn = document.getElementById('btn-start-game');
       if (startBtn) {
@@ -878,7 +877,7 @@
       document.getElementById('protalk-drawer').classList.add('hidden');
     }
 
-    /* --- АВТО-ПОДЛОЖКА + КРУГЛОЕ ФОТО АВТОРА + 2 QR-КОДА (TG И МАКС) --- */
+    /* --- АВТО-ПОДЛОЖКА + КРУГЛОЕ ФОТО АВТОРА + 2 РАБОЧИХ QR-КОДА (TG И МАКС) --- */
     async function generateCertificate() {
       sfxSuccess();
       const rawName = document.getElementById('player-name-input').value.trim();
@@ -1001,36 +1000,35 @@
       ctx.fillText('Telegram: t.me/sharapov_rf', textStartX, 716);
       ctx.fillText('МАКС: max.ru/channel_sharapov', textStartX, 746);
 
-      // 5. Два QR-кода (Telegram и МАКС)
-      try {
-        const qrTgUrl = await QRCode.toDataURL('https://t.me/sharapov_rf', {
-          width: 120,
-          margin: 1,
-          color: { dark: '#040711', light: '#22d3ee' }
-        });
-        const qrMaxUrl = await QRCode.toDataURL('https://max.ru/channel_sharapov', {
-          width: 120,
-          margin: 1,
-          color: { dark: '#040711', light: '#c084fc' }
-        });
+      // 5. ДВА QR-КОДА (Telegram и МАКС) через qrcode-generator
+      function drawMatrixQR(text, startX, startY, size, lightColor) {
+        if (typeof qrcode === 'undefined') return;
+        const qr = qrcode(0, 'M');
+        qr.addData(text);
+        qr.make();
+        const count = qr.getModuleCount();
+        const cell = size / count;
+        ctx.fillStyle = lightColor;
+        ctx.fillRect(startX - 6, startY - 6, size + 12, size + 12);
+        ctx.fillStyle = '#040711';
+        for (let r = 0; r < count; r++) {
+          for (let c = 0; c < count; c++) {
+            if (qr.isDark(r, c)) {
+              ctx.fillRect(startX + c * cell, startY + r * cell, Math.ceil(cell), Math.ceil(cell));
+            }
+          }
+        }
+      }
 
-        const imgTg = new Image();
-        const imgMax = new Image();
-        await Promise.all([
-          new Promise(res => { imgTg.onload = res; imgTg.src = qrTgUrl; }),
-          new Promise(res => { imgMax.onload = res; imgMax.src = qrMaxUrl; })
-        ]);
+      drawMatrixQR('https://t.me/sharapov_rf', 830, 636, 118, '#22d3ee');
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#22d3ee';
+      ctx.font = 'bold 13px monospace';
+      ctx.fillText('TELEGRAM', 889, 776);
 
-        ctx.drawImage(imgTg, 830, 636, 118, 118);
-        ctx.textAlign = 'center';
-        ctx.fillStyle = '#22d3ee';
-        ctx.font = 'bold 13px monospace';
-        ctx.fillText('TELEGRAM', 889, 773);
-
-        ctx.drawImage(imgMax, 982, 636, 118, 118);
-        ctx.fillStyle = '#c084fc';
-        ctx.fillText('КАНАЛ В МАКС', 1041, 773);
-      } catch (e) {}
+      drawMatrixQR('https://max.ru/channel_sharapov', 982, 636, 118, '#c084fc');
+      ctx.fillStyle = '#c084fc';
+      ctx.fillText('КАНАЛ В МАКС', 1041, 776);
 
       // Скачивание PNG
       const link = document.createElement('a');
