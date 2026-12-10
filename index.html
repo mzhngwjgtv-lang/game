@@ -724,3 +724,301 @@
       } else {
         document.getElementById('stage-tag').textContent = 'Шлюз 03 (Резерв) • Логика токенов';
         document.getElementById('ai-speech').textContent = '«У меня нет рук для кисточек, белковые! Попробуйте вторую цепочку — она ближе к нашей встрече».';
+        document.getElementById('task-instruction').innerHTML = 'Выбери четвёртое слово для новой цепочки нейросети.';
+        document.getElementById('hint-text').textContent = 'Вспомни суть теста Алана Тьюринга: машина пытается убедить человека в своей человечности.';
+
+        ws.innerHTML = `
+          <div class="p-4 rounded-2xl bg-slate-950 border border-amber-500/40 flex flex-wrap items-center justify-center gap-2 font-mono text-sm sm:text-base font-bold">
+            <span class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-amber-300">Тьюринг</span>
+            <span class="text-slate-500">→</span>
+            <span class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-amber-300">Диалог</span>
+            <span class="text-slate-500">→</span>
+            <span class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-amber-300">Машина</span>
+            <span class="text-slate-500">→</span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-amber-500/20 border border-dashed border-amber-400 text-amber-300">[ ? ]</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button onclick="answerStage3Backup(false)" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm font-semibold transition">
+              А) Чайник со свистком
+            </button>
+            <button onclick="answerStage3Backup(true)" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm font-semibold transition">
+              Б) Имитация разума
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    function answerStage3(choice) {
+      if (choice === 'gen') {
+        sfxSuccess();
+        setCoreColor('#10b981');
+        showFeedback('🎉 <b>Точное попадание в вектор!</b> Вы мыслите как языковая модель. Шлюз №3 разблокирован.', 'success');
+        setTimeout(() => renderStage(4), 1500);
+      } else {
+        sfxError();
+        damageLife();
+        if (state.lives > 0) {
+          state.s3Branch = 'backup';
+          showFeedback('✕ Слишком бытовая ассоциация (-1 ❤️)! Переключаемся на запасную нейро-цепочку.', 'error');
+          setTimeout(() => renderStage3(), 1500);
+        }
+      }
+    }
+
+    function answerStage3Backup(ok) {
+      if (ok) {
+        sfxSuccess();
+        showFeedback('✓ Верно! Резервная цепочка пройдена. Переходим к финальному шлюзу.', 'success');
+        setTimeout(() => renderStage(4), 1400);
+      } else {
+        sfxError();
+        damageLife();
+        if (state.lives > 0) showFeedback('✕ Неверно (-1 ❤️). Попробуйте ещё раз!', 'error');
+      }
+    }
+
+    /* --- ШЛЮЗ 4: ФИНАЛЬНЫЙ БЛЕФ --- */
+    function renderStage4() {
+      document.getElementById('stage-tag').textContent = 'Шлюз 04 • Финальный блеф';
+      document.getElementById('ai-speech').textContent = '«Последний барьер. Ответьте так, как не сможет ни один алгоритм: зачем людям нужны шутки, если они не несут никакой вычислительной пользы?»';
+      document.getElementById('task-instruction').innerHTML = 'Выбери <b>самый остроумный и непредсказуемый ответ</b> (или посоветуйся с напарником в чате), чтобы сбить алгоритм ИИ с толку.';
+      document.getElementById('hint-text').textContent = 'Избегай сухих определений из энциклопедии — нейросеть ломается от человеческой самоиронии и парадоксов.';
+
+      const ws = document.getElementById('stage-workspace');
+      ws.innerHTML = `
+        <div class="space-y-2.5">
+          <button onclick="answerStage4('dry')" class="w-full p-3.5 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm leading-snug transition active:scale-98">
+            <span class="text-cyan-400 font-bold mr-1">1.</span> «Шутка — это социальный механизм выброса эндорфинов для снижения уровня кортизола в группе».
+          </button>
+          <button onclick="answerStage4('paradox')" class="w-full p-3.5 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm leading-snug transition active:scale-98">
+            <span class="text-purple-400 font-bold mr-1">2.</span> «Чтобы не сойти с ума, когда зависает умный терминал, который запер нас в комнате».
+          </button>
+          <button onclick="answerStage4('robot')" class="w-full p-3.5 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm leading-snug transition active:scale-98">
+            <span class="text-amber-400 font-bold mr-1">3.</span> «Ошибка 404: определение юмора не найдено в базе данных».
+          </button>
+        </div>
+      `;
+    }
+
+    function answerStage4(type) {
+      if (type === 'paradox') {
+        sfxSuccess();
+        setCoreColor('#10b981');
+        showFeedback('💥 <b>Критическая перегрузка логики ИИ!</b> А.Л.И.С.А.: «Самоирония... Невычислимый парадокс... Признаю: вы не боты!»', 'success');
+        setTimeout(() => triggerVictory(), 1700);
+      } else if (type === 'dry') {
+        sfxError();
+        modifyTime(-45);
+        showFeedback('🥱 <b>Скучно! (-45 сек)</b> А.Л.И.С.А.: «Это определение из Википедии я бы сгенерировала за 0.02 секунды. Ответьте как живой человек!»', 'error');
+      } else {
+        sfxError();
+        modifyTime(-45);
+        showFeedback('🤖 <b>Попались! (-45 сек)</b> А.Л.И.С.А.: «Так отвечает дешёвый чат-бот, а не человек. Попробуйте ещё раз!»', 'error');
+      }
+    }
+
+    /* =====================================================================
+       4. ПОБЕДА, ПОРАЖЕНИЕ И АВТО-ГЕНЕРАЦИЯ СЕРТИФИКАТА С 2 QR-КОДАМИ
+       ===================================================================== */
+    function triggerVictory() {
+      state.finished = true;
+      clearInterval(state.timerInterval);
+      confetti({ particleCount: 160, spread: 85, origin: { y: 0.6 } });
+
+      document.getElementById('stage-card').classList.add('hidden');
+      document.getElementById('victory-screen').classList.remove('hidden');
+
+      const isPerfect = state.lives === 3;
+      const secretWord = isPerfect ? 'ТЮРИНГ-PRO' : 'ЧЕЛОВЕК';
+      const rankTitle = isPerfect ? 'АРХИТЕКТОР ИИ • ВЫСШИЙ РАНГ' : 'ВЗЛОМЩИК ШЛЮЗОВ • ПРОЙДЕНО';
+
+      document.getElementById('secret-word-box').textContent = secretWord;
+      document.getElementById('victory-rank-badge').textContent = rankTitle;
+    }
+
+    function triggerGameOver(reason) {
+      state.finished = true;
+      clearInterval(state.timerInterval);
+      sfxError();
+      document.getElementById('stage-card').classList.add('hidden');
+      document.getElementById('gameover-screen').classList.remove('hidden');
+      document.getElementById('gameover-desc').textContent = reason;
+    }
+
+    function openProTalkDrawer() {
+      sfxClick();
+      document.getElementById('protalk-drawer').classList.remove('hidden');
+    }
+
+    function closeProTalkDrawer() {
+      sfxClick();
+      document.getElementById('protalk-drawer').classList.add('hidden');
+    }
+
+    /* --- АВТО-ПОДЛОЖКА + КРУГЛОЕ ФОТО АВТОРА + 2 QR-КОДА (TG И МАКС) --- */
+    async function generateCertificate() {
+      sfxSuccess();
+      const rawName = document.getElementById('player-name-input').value.trim();
+      const playerName = rawName || 'Исследователь нейросетей';
+
+      const spentSec = TOTAL_SECONDS - state.timeLeft;
+      const m = Math.floor(spentSec / 60).toString().padStart(2, '0');
+      const s = (spentSec % 60).toString().padStart(2, '0');
+      const timeStr = `${m}:${s}`;
+      const today = new Date().toLocaleDateString('ru-RU');
+      const isPerfect = state.lives === 3;
+      const rank = isPerfect ? 'АРХИТЕКТОР ИИ (БЕЗ ПОТЕРЬ)' : 'ОПЕРАТОР, ОБЫГРАВШИЙ А.Л.И.С.А.-9000';
+
+      const canvas = document.getElementById('cert-canvas');
+      const ctx = canvas.getContext('2d');
+
+      // 1. Авто-подложка: глубокий кибер-фон + технологическая сетка + неоновые блики
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, '#040711');
+      grad.addColorStop(0.5, '#0b1530');
+      grad.addColorStop(1, '#050918');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = 'rgba(34, 211, 238, 0.05)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < canvas.width; x += 40) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+      }
+      for (let y = 0; y < canvas.height; y += 40) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+      }
+
+      ctx.fillStyle = 'rgba(34, 211, 238, 0.10)';
+      ctx.beginPath(); ctx.arc(160, 140, 240, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(168, 85, 247, 0.10)';
+      ctx.beginPath(); ctx.arc(1040, 700, 260, 0, Math.PI * 2); ctx.fill();
+
+      // 2. Двойная неоновая рамка
+      ctx.strokeStyle = '#22d3ee';
+      ctx.lineWidth = 5;
+      ctx.strokeRect(34, 34, canvas.width - 68, canvas.height - 68);
+
+      ctx.strokeStyle = 'rgba(168, 85, 247, 0.55)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(50, 50, canvas.width - 100, canvas.height - 100);
+
+      // 3. Заголовки и текст
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#a855f7';
+      ctx.font = 'bold 21px monospace';
+      ctx.fillText('ЛАБОРАТОРИЯ АНТОНА ШАРАПОВА • ПРОТОКОЛ ВЕРИФИКАЦИИ', canvas.width / 2, 118);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 48px sans-serif';
+      ctx.fillText('СЕРТИФИКАТ ВЗЛОМЩИКА ИИ', canvas.width / 2, 185);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '22px sans-serif';
+      ctx.fillText('Настоящим удостоверяется, что', canvas.width / 2, 260);
+
+      ctx.fillStyle = '#22d3ee';
+      ctx.font = 'bold 54px sans-serif';
+      ctx.fillText(playerName, canvas.width / 2, 340);
+
+      ctx.strokeStyle = 'rgba(34, 211, 238, 0.45)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(250, 368);
+      ctx.lineTo(950, 368);
+      ctx.stroke();
+
+      ctx.fillStyle = '#10b981';
+      ctx.font = 'bold 24px monospace';
+      ctx.fillText(rank, canvas.width / 2, 420);
+
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '21px sans-serif';
+      ctx.fillText('успешно прошёл(а) «Тест Тьюринга наоборот», распознал(а) галлюцинации,', canvas.width / 2, 480);
+      ctx.fillText('собрал(а) структурный промпт и переиграл(а) систему А.Л.И.С.А.-9000.', canvas.width / 2, 515);
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = 'bold 20px monospace';
+      ctx.fillText(`ВРЕМЯ ВЗЛОМА: ${timeStr}   •   СТАБИЛЬНОСТЬ: ${state.lives}/3   •   ДАТА: ${today}`, canvas.width / 2, 580);
+
+      // 4. Подвал: Твоё круглое фото (author.jpeg) + авторский блок
+      let textStartX = 95;
+      try {
+        const avatarImg = new Image();
+        await new Promise((res, rej) => {
+          avatarImg.onload = res;
+          avatarImg.onerror = rej;
+          avatarImg.src = 'author.jpeg';
+        });
+        const cx = 145, cy = 708, r = 54;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.closePath();
+        ctx.clip();
+        ctx.drawImage(avatarImg, cx - r, cy - r, r * 2, r * 2);
+        ctx.restore();
+
+        ctx.strokeStyle = '#22d3ee';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r + 2, 0, Math.PI * 2);
+        ctx.stroke();
+
+        textStartX = 220;
+      } catch (e) {}
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#22d3ee';
+      ctx.font = 'bold 21px sans-serif';
+      ctx.fillText('Автор проекта: Антон Шарапов', textStartX, 682);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '18px monospace';
+      ctx.fillText('Telegram: t.me/sharapov_rf', textStartX, 716);
+      ctx.fillText('МАКС: max.ru/channel_sharapov', textStartX, 746);
+
+      // 5. ДВА QR-КОДА В ПРАВОМ НИЖНЕМ УГЛУ (TELEGRAM И КАНАЛ В МАКС)
+      try {
+        const qrTgUrl = await QRCode.toDataURL('https://t.me/sharapov_rf', {
+          width: 120,
+          margin: 1,
+          color: { dark: '#040711', light: '#22d3ee' }
+        });
+        const qrMaxUrl = await QRCode.toDataURL('https://max.ru/channel_sharapov', {
+          width: 120,
+          margin: 1,
+          color: { dark: '#040711', light: '#c084fc' }
+        });
+
+        const imgTg = new Image();
+        const imgMax = new Image();
+        await Promise.all([
+          new Promise(res => { imgTg.onload = res; imgTg.src = qrTgUrl; }),
+          new Promise(res => { imgMax.onload = res; imgMax.src = qrMaxUrl; })
+        ]);
+
+        // QR 1: Telegram
+        ctx.drawImage(imgTg, 830, 636, 118, 118);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#22d3ee';
+        ctx.font = 'bold 13px monospace';
+        ctx.fillText('TELEGRAM', 889, 773);
+
+        // QR 2: МАКС
+        ctx.drawImage(imgMax, 982, 636, 118, 118);
+        ctx.fillStyle = '#c084fc';
+        ctx.fillText('КАНАЛ В МАКС', 1041, 773);
+      } catch (e) {}
+
+      // Скачивание готового PNG
+      const link = document.createElement('a');
+      link.download = `Сертификат_АЛИСА9000_${playerName.replace(/\s+/g, '_')}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+  </script>
+</body>
+</html>
