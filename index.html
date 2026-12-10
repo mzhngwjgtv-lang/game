@@ -217,20 +217,11 @@
         ШЛЮЗЫ ВЗЛОМАНЫ • СТАТУС ПОДТВЕРЖДЁН
       </div>
       <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Вы переиграли А.Л.И.С.А.-9000!</h2>
-      <p id="victory-speech" class="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto mt-2 leading-relaxed">
+      <p id="victory-speech" class="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto mt-2 mb-6 leading-relaxed">
         «Признаю: человеческая смекалка и чувство юмора всё ещё не поддаются линейной аппроксимации. Выход открыт».
       </p>
 
-      <div class="my-5 p-4 rounded-2xl bg-slate-950/90 border border-purple-500/40 max-w-md mx-auto">
-        <div class="text-[11px] font-mono uppercase text-slate-400">Ваше секретное слово для подарка в чате:</div>
-        <div id="secret-word-box" class="text-2xl sm:text-3xl font-mono font-black tracking-[0.2em] text-cyan-400 my-1">
-          ТЮРИНГ-PRO
-        </div>
-        <button type="button" onclick="openProTalkDrawer()" class="mt-2 w-full py-2.5 px-4 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs transition active:scale-95 cursor-pointer">
-          🎁 Отправить кодовое слово напарнику
-        </button>
-      </div>
-
+      <!-- Генератор именного сертификата -->
       <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-cyan-500/30 max-w-md mx-auto mb-6 text-left">
         <label class="block text-xs font-bold text-cyan-300 uppercase tracking-wider mb-1.5">
           📜 Получить именной сертификат (PNG с двумя QR-кодами):
@@ -242,6 +233,7 @@
         </button>
       </div>
 
+      <!-- Витрина деятельности / Переход в каналы -->
       <div class="border-t border-slate-800 pt-5 max-w-lg mx-auto">
         <p class="text-xs text-slate-300 leading-relaxed mb-3">
           Эта игра собрана без штата программистов с помощью нейросетей в <b class="text-white">Лаборатории Антона Шарапова</b>. Хотите научиться создавать такие же интерактивные игры и ИИ-ботов? Подписывайтесь:
@@ -851,10 +843,7 @@
       document.getElementById('victory-screen').classList.remove('hidden');
 
       const isPerfect = state.lives === 3;
-      const secretWord = isPerfect ? 'ТЮРИНГ-PRO' : 'ЧЕЛОВЕК';
       const rankTitle = isPerfect ? 'АРХИТЕКТОР ИИ • ВЫСШИЙ РАНГ' : 'ВЗЛОМЩИК ШЛЮЗОВ • ПРОЙДЕНО';
-
-      document.getElementById('secret-word-box').textContent = secretWord;
       document.getElementById('victory-rank-badge').textContent = rankTitle;
     }
 
@@ -1000,7 +989,7 @@
       ctx.fillText('Telegram: t.me/sharapov_rf', textStartX, 716);
       ctx.fillText('МАКС: max.ru/channel_sharapov', textStartX, 746);
 
-      // 5. ДВА QR-КОДА (Telegram и МАКС) через qrcode-generator
+      // 5. ДВА QR-КОДА (Telegram и МАКС)
       function drawMatrixQR(text, startX, startY, size, lightColor) {
         if (typeof qrcode === 'undefined') return;
         const qr = qrcode(0, 'M');
