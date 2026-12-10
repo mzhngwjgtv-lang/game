@@ -112,13 +112,13 @@
 <body class="flex flex-col justify-between selection:bg-cyan-400 selection:text-slate-950">
 
   <!-- ЭКРАН 0: КИНО-ИНТРО -->
-  <section id="screen-intro" class="fixed inset-0 z-50 bg-slate-950 flex flex-col items-center justify-center p-4">
-    <div class="w-full max-w-2xl glass-panel rounded-3xl overflow-hidden border border-cyan-500/30 flex flex-col">
-      <div class="relative aspect-video w-full bg-slate-900 flex items-center justify-center overflow-hidden">
-        <video id="intro-video" class="w-full h-full object-cover" playsinline controls poster="bg_lab.jpeg">
+  <section id="screen-intro" class="fixed inset-0 z-50 bg-slate-950 flex flex-col items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-2xl glass-panel rounded-3xl overflow-hidden border border-cyan-500/30 flex flex-col my-auto">
+      <div class="relative w-full max-h-[45dvh] bg-slate-900 flex items-center justify-center overflow-hidden">
+        <video id="intro-video" class="w-full h-full max-h-[45dvh] object-contain" playsinline controls poster="bg_lab.jpeg">
           <source src="intro.mp4" type="video/mp4">
         </video>
-        <div id="intro-fallback" class="hidden absolute inset-0 bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 flex flex-col items-center justify-center p-6 text-center">
+        <div id="intro-fallback" class="hidden py-10 px-6 bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 flex flex-col items-center justify-center text-center w-full">
           <div class="ai-core mb-4" style="--core-color:#22d3ee; width:72px; height:72px;">
             <div class="ai-core-ring"></div>
             <div class="ai-core-pupil" style="width:26px;height:26px;"></div>
@@ -131,12 +131,12 @@
         </div>
       </div>
 
-      <div class="p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-950/90">
+      <div class="p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-950 relative z-20">
         <div>
           <div class="text-[11px] font-mono text-purple-400 uppercase font-bold">Тест Тьюринга наоборот</div>
           <div class="text-sm sm:text-base font-bold text-white">4 шлюза • Развилки • Именной сертификат</div>
         </div>
-        <button onclick="startGame()" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white font-extrabold text-sm tracking-wide shadow-lg shadow-cyan-500/25 active:scale-95 transition">
+        <button type="button" id="btn-start-game" onclick="startGame()" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white font-extrabold text-sm tracking-wide shadow-lg shadow-cyan-500/25 active:scale-95 transition cursor-pointer relative z-30">
           ▶ Начать взлом
         </button>
       </div>
@@ -182,7 +182,7 @@
         <span id="stage-tag" class="px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
           Шлюз 01 • Детектор галлюцинаций
         </span>
-        <button onclick="toggleHint()" class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 active:scale-95 transition">
+        <button type="button" onclick="toggleHint()" class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 active:scale-95 transition cursor-pointer">
           💡 Подсказка
         </button>
       </div>
@@ -226,7 +226,7 @@
         <div id="secret-word-box" class="text-2xl sm:text-3xl font-mono font-black tracking-[0.2em] text-cyan-400 my-1">
           ТЮРИНГ-PRO
         </div>
-        <button onclick="openProTalkDrawer()" class="mt-2 w-full py-2.5 px-4 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs transition active:scale-95">
+        <button type="button" onclick="openProTalkDrawer()" class="mt-2 w-full py-2.5 px-4 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs transition active:scale-95 cursor-pointer">
           🎁 Отправить кодовое слово напарнику
         </button>
       </div>
@@ -237,7 +237,7 @@
         </label>
         <input id="player-name-input" type="text" placeholder="Введите Имя и Фамилию" maxlength="42"
                class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white font-semibold mb-3">
-        <button onclick="generateCertificate()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:opacity-95 text-slate-950 font-extrabold text-sm shadow-lg shadow-cyan-500/20 active:scale-95 transition">
+        <button type="button" onclick="generateCertificate()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:opacity-95 text-slate-950 font-extrabold text-sm shadow-lg shadow-cyan-500/20 active:scale-95 transition cursor-pointer">
           📥 Скачать именной сертификат
         </button>
       </div>
@@ -256,7 +256,7 @@
             <span>🔮 Канал в МАКС</span>
           </a>
         </div>
-        <button onclick="location.reload()" class="mt-4 text-xs text-slate-500 hover:text-slate-300 underline">
+        <button type="button" onclick="location.reload()" class="mt-4 text-xs text-slate-500 hover:text-slate-300 underline cursor-pointer">
           Пройти симуляцию заново
         </button>
       </div>
@@ -267,7 +267,7 @@
       <div class="text-5xl mb-3">🔒</div>
       <h2 id="gameover-title" class="text-2xl font-extrabold text-rose-400">Доступ заблокирован!</h2>
       <p id="gameover-desc" class="text-xs sm:text-sm text-slate-300 max-w-md mx-auto mt-2 mb-6 leading-relaxed"></p>
-      <button onclick="location.reload()" class="px-7 py-3.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm transition active:scale-95">
+      <button type="button" onclick="location.reload()" class="px-7 py-3.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm transition active:scale-95 cursor-pointer">
         🔄 Перезапустить терминал
       </button>
     </div>
@@ -276,7 +276,7 @@
 
   <!-- ПЛАВАЮЩАЯ КНОПКА НАПАРНИКА PRO-TALK -->
   <div class="fixed bottom-4 right-4 z-40">
-    <button onclick="openProTalkDrawer()" class="flex items-center gap-2.5 px-4 py-3 rounded-full bg-gradient-to-r from-purple-600 to-cyan-500 text-white font-bold text-xs sm:text-sm shadow-2xl shadow-purple-500/40 border border-white/20 active:scale-95 transition">
+    <button type="button" onclick="openProTalkDrawer()" class="flex items-center gap-2.5 px-4 py-3 rounded-full bg-gradient-to-r from-purple-600 to-cyan-500 text-white font-bold text-xs sm:text-sm shadow-2xl shadow-purple-500/40 border border-white/20 active:scale-95 transition cursor-pointer">
       <span class="w-2.5 h-2.5 rounded-full bg-emerald-300 animate-ping"></span>
       <span>🤖 Напарник-взломщик</span>
     </button>
@@ -291,7 +291,7 @@
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
           <span class="text-xs font-bold text-white">Канал связи • Лаборатория Шарапова</span>
         </div>
-        <button onclick="closeProTalkDrawer()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300">
+        <button type="button" onclick="closeProTalkDrawer()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 cursor-pointer">
           Свернуть ✕
         </button>
       </div>
@@ -338,9 +338,11 @@
       beep(150, 0.22, 'sawtooth', 0.22);
       vibrate([80, 40, 80]);
       const card = document.getElementById('stage-card');
-      card.classList.remove('shake');
-      void card.offsetWidth;
-      card.classList.add('shake');
+      if (card) {
+        card.classList.remove('shake');
+        void card.offsetWidth;
+        card.classList.add('shake');
+      }
     }
 
     /* =====================================================================
@@ -362,25 +364,44 @@
     };
 
     const introVideo = document.getElementById('intro-video');
-    introVideo.addEventListener('error', () => {
-      introVideo.classList.add('hidden');
-      document.getElementById('intro-fallback').classList.remove('hidden');
-    });
-    if (introVideo.querySelector('source')) {
-      introVideo.querySelector('source').addEventListener('error', () => {
+    if (introVideo) {
+      introVideo.addEventListener('error', () => {
         introVideo.classList.add('hidden');
         document.getElementById('intro-fallback').classList.remove('hidden');
       });
+      const srcEl = introVideo.querySelector('source');
+      if (srcEl) {
+        srcEl.addEventListener('error', () => {
+          introVideo.classList.add('hidden');
+          document.getElementById('intro-fallback').classList.remove('hidden');
+        });
+      }
     }
 
     function startGame() {
-      sfxClick();
-      try { introVideo.pause(); } catch(e) {}
-      document.getElementById('screen-intro').classList.add('hidden');
+      if (state.started) return;
       state.started = true;
+      sfxClick();
+      try { if (introVideo) introVideo.pause(); } catch (e) {}
+      const introScreen = document.getElementById('screen-intro');
+      if (introScreen) {
+        introScreen.style.display = 'none';
+        introScreen.classList.add('hidden');
+      }
       startTimer();
       renderStage(1);
     }
+
+    // Гарантированная привязка кнопки старта после загрузки DOM
+    document.addEventListener('DOMContentLoaded', () => {
+      const startBtn = document.getElementById('btn-start-game');
+      if (startBtn) {
+        startBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          startGame();
+        });
+      }
+    });
 
     function startTimer() {
       state.timerInterval = setInterval(() => {
@@ -589,7 +610,7 @@
         <div class="p-3.5 rounded-2xl bg-slate-950 border border-cyan-500/40 min-h-[76px]">
           <div class="flex justify-between items-center mb-2">
             <span class="text-[10px] font-mono uppercase text-cyan-400">Командная строка терминала (выбрано <span id="s2-count">0</span>/3):</span>
-            <button onclick="clearPromptTags()" class="text-[11px] text-slate-400 hover:text-white underline">Очистить</button>
+            <button type="button" onclick="clearPromptTags()" class="text-[11px] text-slate-400 hover:text-white underline cursor-pointer">Очистить</button>
           </div>
           <div id="s2-terminal-line" class="flex flex-wrap gap-1.5 font-mono text-xs text-slate-500">
             <span>Нажимайте на блоки ниже...</span>
@@ -598,14 +619,14 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           ${PROMPT_TAGS.map(t => `
-            <button id="tag-btn-${t.id}" onclick="togglePromptTag('${t.id}')"
-                    class="p-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-left font-mono text-xs sm:text-sm text-slate-100 transition active:scale-95">
+            <button type="button" id="tag-btn-${t.id}" onclick="togglePromptTag('${t.id}')"
+                    class="p-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-left font-mono text-xs sm:text-sm text-slate-100 transition active:scale-95 cursor-pointer">
               + ${t.text}
             </button>
           `).join('')}
         </div>
 
-        <button onclick="submitPrompt()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:opacity-95 text-white font-extrabold text-sm shadow-lg shadow-cyan-500/20 active:scale-95 transition">
+        <button type="button" onclick="submitPrompt()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:opacity-95 text-white font-extrabold text-sm shadow-lg shadow-cyan-500/20 active:scale-95 transition cursor-pointer">
           ⚡ Выполнить команду шлюза
         </button>
       `;
@@ -707,16 +728,16 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <button onclick="answerStage3('brush')" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm font-semibold transition active:scale-95">
+            <button type="button" onclick="answerStage3('brush')" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm font-semibold transition active:scale-95 cursor-pointer">
               А) Деревянная кисточка
             </button>
-            <button onclick="answerStage3('gen')" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm font-semibold transition active:scale-95">
+            <button type="button" onclick="answerStage3('gen')" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm font-semibold transition active:scale-95 cursor-pointer">
               Б) Генерация (94% вероятности)
             </button>
-            <button onclick="answerStage3('easel')" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm font-semibold transition active:scale-95">
+            <button type="button" onclick="answerStage3('easel')" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm font-semibold transition active:scale-95 cursor-pointer">
               В) Масляная краска
             </button>
-            <button onclick="answerStage3('frame')" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm font-semibold transition active:scale-95">
+            <button type="button" onclick="answerStage3('frame')" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm font-semibold transition active:scale-95 cursor-pointer">
               Г) Багетная рамка
             </button>
           </div>
@@ -739,10 +760,10 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <button onclick="answerStage3Backup(false)" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm font-semibold transition">
+            <button type="button" onclick="answerStage3Backup(false)" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm font-semibold transition cursor-pointer">
               А) Чайник со свистком
             </button>
-            <button onclick="answerStage3Backup(true)" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm font-semibold transition">
+            <button type="button" onclick="answerStage3Backup(true)" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm font-semibold transition cursor-pointer">
               Б) Имитация разума
             </button>
           </div>
@@ -789,13 +810,13 @@
       const ws = document.getElementById('stage-workspace');
       ws.innerHTML = `
         <div class="space-y-2.5">
-          <button onclick="answerStage4('dry')" class="w-full p-3.5 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm leading-snug transition active:scale-98">
+          <button type="button" onclick="answerStage4('dry')" class="w-full p-3.5 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm leading-snug transition active:scale-98 cursor-pointer">
             <span class="text-cyan-400 font-bold mr-1">1.</span> «Шутка — это социальный механизм выброса эндорфинов для снижения уровня кортизола в группе».
           </button>
-          <button onclick="answerStage4('paradox')" class="w-full p-3.5 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm leading-snug transition active:scale-98">
+          <button type="button" onclick="answerStage4('paradox')" class="w-full p-3.5 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm leading-snug transition active:scale-98 cursor-pointer">
             <span class="text-purple-400 font-bold mr-1">2.</span> «Чтобы не сойти с ума, когда зависает умный терминал, который запер нас в комнате».
           </button>
-          <button onclick="answerStage4('robot')" class="w-full p-3.5 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm leading-snug transition active:scale-98">
+          <button type="button" onclick="answerStage4('robot')" class="w-full p-3.5 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-left text-xs sm:text-sm leading-snug transition active:scale-98 cursor-pointer">
             <span class="text-amber-400 font-bold mr-1">3.</span> «Ошибка 404: определение юмора не найдено в базе данных».
           </button>
         </div>
@@ -825,7 +846,7 @@
     function triggerVictory() {
       state.finished = true;
       clearInterval(state.timerInterval);
-      confetti({ particleCount: 160, spread: 85, origin: { y: 0.6 } });
+      try { confetti({ particleCount: 160, spread: 85, origin: { y: 0.6 } }); } catch (e) {}
 
       document.getElementById('stage-card').classList.add('hidden');
       document.getElementById('victory-screen').classList.remove('hidden');
@@ -874,7 +895,7 @@
       const canvas = document.getElementById('cert-canvas');
       const ctx = canvas.getContext('2d');
 
-      // 1. Авто-подложка: глубокий кибер-фон + технологическая сетка + неоновые блики
+      // 1. Авто-подложка
       const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
       grad.addColorStop(0, '#040711');
       grad.addColorStop(0.5, '#0b1530');
@@ -943,7 +964,7 @@
       ctx.font = 'bold 20px monospace';
       ctx.fillText(`ВРЕМЯ ВЗЛОМА: ${timeStr}   •   СТАБИЛЬНОСТЬ: ${state.lives}/3   •   ДАТА: ${today}`, canvas.width / 2, 580);
 
-      // 4. Подвал: Твоё круглое фото (author.jpeg) + авторский блок
+      // 4. Подвал: Круглое фото автора (author.jpeg) + подпись
       let textStartX = 95;
       try {
         const avatarImg = new Image();
@@ -980,7 +1001,7 @@
       ctx.fillText('Telegram: t.me/sharapov_rf', textStartX, 716);
       ctx.fillText('МАКС: max.ru/channel_sharapov', textStartX, 746);
 
-      // 5. ДВА QR-КОДА В ПРАВОМ НИЖНЕМ УГЛУ (TELEGRAM И КАНАЛ В МАКС)
+      // 5. Два QR-кода (Telegram и МАКС)
       try {
         const qrTgUrl = await QRCode.toDataURL('https://t.me/sharapov_rf', {
           width: 120,
@@ -1000,20 +1021,18 @@
           new Promise(res => { imgMax.onload = res; imgMax.src = qrMaxUrl; })
         ]);
 
-        // QR 1: Telegram
         ctx.drawImage(imgTg, 830, 636, 118, 118);
         ctx.textAlign = 'center';
         ctx.fillStyle = '#22d3ee';
         ctx.font = 'bold 13px monospace';
         ctx.fillText('TELEGRAM', 889, 773);
 
-        // QR 2: МАКС
         ctx.drawImage(imgMax, 982, 636, 118, 118);
         ctx.fillStyle = '#c084fc';
         ctx.fillText('КАНАЛ В МАКС', 1041, 773);
       } catch (e) {}
 
-      // Скачивание готового PNG
+      // Скачивание PNG
       const link = document.createElement('a');
       link.download = `Сертификат_АЛИСА9000_${playerName.replace(/\s+/g, '_')}.png`;
       link.href = canvas.toDataURL('image/png');
