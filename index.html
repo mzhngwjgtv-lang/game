@@ -186,7 +186,7 @@
           <span class="text-[11px] font-mono uppercase tracking-[0.25em] text-cyan-400 mb-1">Протокол безопасности №9000</span>
           <h2 class="text-xl sm:text-2xl font-extrabold text-white">Лаборатория Антона Шарапова</h2>
           <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-md">
-            ИИ-смотритель А.Л.И.С.А.-9000 заблокировала 10 шлюзов лаборатории. Соберите все артефакты взлома за 20 минут и получите персональное нейро-досье!
+            ИИ-смотритель А.Л.И.С.А.-9000 заблокировала 10 шлюзов лаборатории. Соберите все артефакты взлома за 20 минут, получите нейро-досье и пошаговый гайд!
           </p>
         </div>
       </div>
@@ -194,7 +194,7 @@
       <div class="p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-950 relative z-20">
         <div>
           <div class="text-[11px] font-mono text-purple-400 uppercase font-bold">Тест Тьюринга наоборот • Полная версия</div>
-          <div class="text-sm sm:text-base font-bold text-white">10 шлюзов • Аркадный шутер • Нейро-досье</div>
+          <div class="text-sm sm:text-base font-bold text-white">10 шлюзов • Аркадный шутер • Гайд и диплом</div>
         </div>
         <button type="button" id="btn-start-game" onclick="startGame()" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white font-extrabold text-sm tracking-wide shadow-lg shadow-cyan-500/25 active:scale-95 transition cursor-pointer relative z-30">
           ▶ Начать взлом
@@ -268,7 +268,7 @@
       <div id="feedback-banner" class="hidden mt-4 p-3.5 rounded-2xl text-xs sm:text-sm font-medium leading-relaxed"></div>
     </div>
 
-    <!-- ЭКРАН ПОБЕДЫ: ВИДЕО-АВАТАР + НЕЙРО-ДОСЬЕ + СЕРТИФИКАТ -->
+    <!-- ЭКРАН ПОБЕДЫ: ВИДЕО-АВАТАР + НЕЙРО-ДОСЬЕ + ГАЙД + СЕРТИФИКАТ -->
     <div id="victory-screen" class="hidden glass-panel rounded-3xl p-5 sm:p-7">
       <div class="text-center mb-4">
         <div id="victory-rank-badge" class="text-xs font-mono uppercase tracking-widest text-emerald-400 font-bold">
@@ -277,7 +277,7 @@
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Система А.Л.И.С.А.-9000 повержена!</h2>
       </div>
 
-      <!-- ВИДЕО-ОБРАЩЕНИЕ ЦИФРОВОГО АВАТАРА АВТОРА (outro_avatar.mp4) -->
+      <!-- 1. ВИДЕО-ОБРАЩЕНИЕ ЦИФРОВОГО АВАТАРА АВТОРА (outro_avatar.mp4) -->
       <div id="outro-video-box" class="mb-5 rounded-2xl overflow-hidden border border-cyan-500/40 bg-slate-950 shadow-xl">
         <div class="px-3 py-1.5 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between">
           <span class="text-[10px] font-mono uppercase tracking-wider text-cyan-300 font-bold">🎬 Прямое включение • Антон Шарапов</span>
@@ -294,12 +294,12 @@
         <div>
           <div class="text-[10px] font-mono uppercase text-cyan-400 font-bold">Сообщение из Лаборатории</div>
           <p class="text-xs sm:text-sm text-slate-200 leading-snug mt-0.5">
-            «Отличная работа! Ты прошёл все 10 шлюзов. Изучи своё персональное нейро-досье и скачай именной сертификат ниже».
+            «Поздравляю! Тебе удалось взломать все 10 шлюзов и переиграть Алису-9000. Забирай свой гайд и именной сертификат ниже!»
           </p>
         </div>
       </div>
 
-      <!-- ПЕРСОНАЛЬНОЕ НЕЙРО-ДОСЬЕ И АНАЛИТИКА -->
+      <!-- 2. ПЕРСОНАЛЬНОЕ НЕЙРО-ДОСЬЕ И АНАЛИТИКА -->
       <div class="p-4 sm:p-5 rounded-2xl bg-slate-950/90 border border-purple-500/40 mb-5 space-y-3 text-left">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
           <div>
@@ -327,10 +327,76 @@
         </div>
       </div>
 
-      <!-- ГЕНЕРАТОР ИМЕННОГО СЕРТИФИКАТА + МОБИЛЬНЫЙ ПРЕДПРОСМОТР -->
+      <!-- 3. ПОДАРОК: ПОШАГОВАЯ ИНСТРУКЦИЯ ПО СБОРКЕ СВОЕЙ ИГРЫ (ОБЛАКО + ЧТЕНИЕ НА САЙТЕ) -->
+      <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-purple-950/75 via-slate-950 to-cyan-950/60 border border-purple-400/50 mb-5 text-left shadow-lg">
+        <div class="flex items-start gap-3 mb-3">
+          <span class="text-2xl leading-none">🎁</span>
+          <div>
+            <div class="text-[11px] font-mono uppercase tracking-wider text-purple-300 font-bold">
+              Подарок победителя • Памятка от Антона Шарапова
+            </div>
+            <h3 class="text-sm sm:text-base font-extrabold text-white mt-0.5">
+              Как создать свою игру с ИИ и бесплатно опубликовать её в интернете за 3 минуты
+            </h3>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+              Пошаговая инструкция: от генерации <code class="text-cyan-300">index.html</code> до запуска бесплатного HTTPS-сайта на GitHub Pages и упаковки в QR-код.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <a href="https://cloud.mail.ru/public/hgdN/9JKNQFEAi" target="_blank" rel="noopener"
+             class="py-3 px-4 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 hover:opacity-95 text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-md shadow-purple-500/25 active:scale-95 transition">
+            <span>📥 Скачать PDF с Облака</span>
+          </a>
+          <button type="button" id="btn-toggle-guide" onclick="toggleGuideReader()"
+                  class="py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-400/40 text-cyan-200 font-bold text-xs flex items-center justify-center gap-2 active:scale-95 transition cursor-pointer">
+            <span>📖 Читать прямо на сайте</span>
+          </button>
+        </div>
+
+        <!-- ВСТРОЕННАЯ ВЕРСИЯ ИНСТРУКЦИИ ДЛЯ ЧТЕНИЯ НА САЙТЕ -->
+        <div id="guide-accordion-body" class="hidden mt-4 pt-4 border-t border-slate-800 space-y-3 text-xs text-slate-200 leading-relaxed">
+          <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+            <div class="font-bold text-cyan-300 mb-1">Шаг 1. Сгенерируй игру и сохрани файл</div>
+            <p class="text-slate-300">
+              Попроси нейросеть сгенерировать игру или тренажёр в формате одного HTML-файла. Скопируй код, вставь в текстовый редактор и сохрани строго под именем <b class="text-white font-mono">index.html</b> (маленькими латинскими буквами).
+            </p>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+            <div class="font-bold text-cyan-300 mb-1">Шаг 2. Создай репозиторий на GitHub</div>
+            <ol class="list-decimal list-inside space-y-1 text-slate-300">
+              <li>Зарегистрируйся или войди на <a href="https://github.com/" target="_blank" rel="noopener" class="text-cyan-300 underline">github.com</a>.</li>
+              <li>В правом верхнем углу нажми на плюсик <b class="text-white">+ (Create new)</b> и в выпадающем списке выбери <b class="text-white">New repository</b>.</li>
+              <li>Задай имя латиницей в поле <b class="text-white">Repository name</b> и нажми зелёную кнопку внизу <b class="text-emerald-400">Create repository</b>.</li>
+              <li>На открывшейся странице нажми <b class="text-white">uploading an existing file</b>, загрузи свой <b class="text-white font-mono">index.html</b> и внизу нажми зелёную кнопку <b class="text-emerald-400">Commit changes</b>.</li>
+            </ol>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+            <div class="font-bold text-cyan-300 mb-1">Шаг 3. Опубликуй бесплатный сайт по HTTPS</div>
+            <ol class="list-decimal list-inside space-y-1 text-slate-300">
+              <li>Перейди в раздел <b class="text-white">Settings</b> в правом верхнем углу репозитория.</li>
+              <li>В левом вертикальном столбце выбери раздел <b class="text-white">Pages</b>.</li>
+              <li>В строке <b class="text-white">Branch</b> замени <b class="text-white">None</b> на <b class="text-white">main</b> и нажми <b class="text-white">Save</b> в той же строчке.</li>
+              <li>Подожди <b class="text-amber-300">30–60 секунд</b> и обнови страничку — наверху появится готовая ссылка на твой бесплатный сайт на <b class="text-emerald-400">https://</b>, доступный с любого телефона и компьютера.</li>
+            </ol>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+            <div class="font-bold text-purple-300 mb-1">Шаг 4. Преврати ссылку в QR-код</div>
+            <p class="text-slate-300">
+              Скопируй готовую ссылку и вставь в любой генератор QR-кодов — получишь картинку, по которой игру можно открыть за секунду, просто наведя камеру смартфона.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. ГЕНЕРАТОР ИМЕННОГО СЕРТИФИКАТА + МОБИЛЬНЫЙ ПРЕДПРОСМОТР -->
       <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-cyan-500/30 mb-6 text-left">
         <label class="block text-xs font-bold text-cyan-300 uppercase tracking-wider mb-1.5">
-          📜 Скачать именной сертификат (с твоим архетипом и двумя QR-кодами):
+          📜 Получить именной сертификат (с твоим архетипом и двумя QR-кодами):
         </label>
         <input id="player-name-input" type="text" placeholder="Введите Имя и Фамилию" maxlength="42"
                class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white font-semibold mb-3">
@@ -340,7 +406,7 @@
         <div id="cert-preview-box" class="hidden mt-4 p-3 rounded-2xl bg-slate-950 border border-cyan-500/40 text-center space-y-2.5"></div>
       </div>
 
-      <!-- ВИТРИНА ДЕЯТЕЛЬНОСТИ / ПЕРЕХОД В КАНАЛЫ -->
+      <!-- 5. ВИТРИНА ДЕЯТЕЛЬНОСТИ / ПЕРЕХОД В КАНАЛЫ -->
       <div class="border-t border-slate-800 pt-5 text-center">
         <p class="text-xs text-slate-300 leading-relaxed mb-3">
           Эта игра собрана без штата программистов с помощью нейросетей в <b class="text-white">Лаборатории Антона Шарапова</b>. Хотите научиться создавать такие же интерактивные игры, тренажёры и ИИ-ботов? Подписывайтесь:
@@ -426,7 +492,7 @@
 
   <script>
     /* =====================================================================
-       1. ЗВУКОВОЙ СИНТЕЗАТОР И ВИБРООТКЛИК
+       1. ЗВУКОВОЙ СИНТЕЗАТОР, ВИБРООТКЛИК И ПРЕДЗАГРУЗКА АВАТАРА
        ===================================================================== */
     let audioCtx = null;
     function beep(freq = 520, dur = 0.06, type = 'sine', vol = 0.16) {
@@ -464,6 +530,9 @@
         card.classList.add('shake');
       }
     }
+
+    const preloadedAuthorImg = new Image();
+    preloadedAuthorImg.src = 'author.jpeg';
 
     /* =====================================================================
        2. СОСТОЯНИЕ ИГРЫ, ТЕЛЕМЕТРИЯ И ИНВЕНТАРЬ (9 АРТЕФАКТОВ)
@@ -1617,7 +1686,7 @@
     }
 
     /* =====================================================================
-       4. ПОБЕДА, ПЕРСОНАЛЬНОЕ НЕЙРО-ДОСЬЕ И МОБИЛЬНЫЙ СЕРТИФИКАТ
+       4. ПОБЕДА, НЕЙРО-ДОСЬЕ, ВСТРОЕННЫЙ ГАЙД И СИНХРОННЫЙ СЕРТИФИКАТ
        ===================================================================== */
     function buildNeuroDossier(spentSec) {
       const m = Math.floor(spentSec / 60).toString().padStart(2, '0');
@@ -1696,6 +1765,19 @@
       document.getElementById('gameover-desc').textContent = reason;
     }
 
+    function toggleGuideReader() {
+      sfxClick();
+      const body = document.getElementById('guide-accordion-body');
+      const btn = document.getElementById('btn-toggle-guide');
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden');
+      if (btn) {
+        btn.innerHTML = isHidden
+          ? '<span>🔼 Свернуть инструкцию</span>'
+          : '<span>📖 Читать прямо на сайте</span>';
+      }
+    }
+
     function openProTalkDrawer() {
       sfxClick();
       document.getElementById('protalk-drawer').classList.remove('hidden');
@@ -1706,8 +1788,8 @@
       document.getElementById('protalk-drawer').classList.add('hidden');
     }
 
-    /* --- ОТРИСОВКА И УНИВЕРСАЛЬНОЕ МОБИЛЬНОЕ СОХРАНЕНИЕ СЕРТИФИКАТА --- */
-    async function renderCertificateCanvas(playerName, timeStr, today, rankLine, includeAvatar = true) {
+    /* --- СИНХРОННАЯ ОТРИСОВКА СЕРТИФИКАТА (БЕЗ AWAIT — ДЛЯ МГНОВЕННОЙ РАБОТЫ НА IPHONE) --- */
+    function drawCertificateSync(playerName, timeStr, today, rankLine, withAvatar) {
       const canvas = document.getElementById('cert-canvas');
       const ctx = canvas.getContext('2d');
 
@@ -1778,21 +1860,15 @@
       ctx.fillText(`ВРЕМЯ ВЗЛОМА: ${timeStr}   •   СТАБИЛЬНОСТЬ: ${state.lives}/3   •   ДАТА: ${today}`, canvas.width / 2, 580);
 
       let textStartX = 95;
-      if (includeAvatar) {
+      if (withAvatar && preloadedAuthorImg && preloadedAuthorImg.complete && preloadedAuthorImg.naturalWidth > 0) {
         try {
-          const avatarImg = new Image();
-          await new Promise((res, rej) => {
-            avatarImg.onload = res;
-            avatarImg.onerror = rej;
-            avatarImg.src = 'author.jpeg';
-          });
           const cx = 145, cy = 708, r = 54;
           ctx.save();
           ctx.beginPath();
           ctx.arc(cx, cy, r, 0, Math.PI * 2);
           ctx.closePath();
           ctx.clip();
-          ctx.drawImage(avatarImg, cx - r, cy - r, r * 2, r * 2);
+          ctx.drawImage(preloadedAuthorImg, cx - r, cy - r, r * 2, r * 2);
           ctx.restore();
 
           ctx.strokeStyle = '#22d3ee';
@@ -1816,22 +1892,24 @@
       ctx.fillText('МАКС: max.ru/channel_sharapov', textStartX, 746);
 
       function drawMatrixQR(text, startX, startY, size, lightColor) {
-        if (typeof qrcode === 'undefined') return;
-        const qr = qrcode(0, 'M');
-        qr.addData(text);
-        qr.make();
-        const count = qr.getModuleCount();
-        const cell = size / count;
-        ctx.fillStyle = lightColor;
-        ctx.fillRect(startX - 6, startY - 6, size + 12, size + 12);
-        ctx.fillStyle = '#040711';
-        for (let r = 0; r < count; r++) {
-          for (let c = 0; c < count; c++) {
-            if (qr.isDark(r, c)) {
-              ctx.fillRect(startX + c * cell, startY + r * cell, Math.ceil(cell), Math.ceil(cell));
+        try {
+          if (typeof qrcode === 'undefined') return;
+          const qr = qrcode(0, 'M');
+          qr.addData(text);
+          qr.make();
+          const count = qr.getModuleCount();
+          const cell = size / count;
+          ctx.fillStyle = lightColor;
+          ctx.fillRect(startX - 6, startY - 6, size + 12, size + 12);
+          ctx.fillStyle = '#040711';
+          for (let r = 0; r < count; r++) {
+            for (let c = 0; c < count; c++) {
+              if (qr.isDark(r, c)) {
+                ctx.fillRect(startX + c * cell, startY + r * cell, Math.ceil(cell), Math.ceil(cell));
+              }
             }
           }
-        }
+        } catch (e) {}
       }
 
       drawMatrixQR('https://t.me/sharapov_rf', 830, 636, 118, '#22d3ee');
@@ -1847,7 +1925,7 @@
       return canvas;
     }
 
-    async function generateCertificate() {
+    function generateCertificate() {
       sfxSuccess();
       const rawName = document.getElementById('player-name-input').value.trim();
       const playerName = rawName || 'Исследователь нейросетей';
@@ -1860,13 +1938,13 @@
       const rankLine = `АРХЕТИП: ${state.computedArchetype.toUpperCase()} (10/10 ШЛЮЗОВ)`;
       const fileName = `Сертификат_АЛИСА9000_${playerName.replace(/\s+/g, '_')}.png`;
 
-      let canvas = await renderCertificateCanvas(playerName, timeStr, today, rankLine, true);
+      let canvas = drawCertificateSync(playerName, timeStr, today, rankLine, true);
       let dataUrl = '';
 
       try {
         dataUrl = canvas.toDataURL('image/png');
       } catch (e) {
-        canvas = await renderCertificateCanvas(playerName, timeStr, today, rankLine, false);
+        canvas = drawCertificateSync(playerName, timeStr, today, rankLine, false);
         dataUrl = canvas.toDataURL('image/png');
       }
 
@@ -1875,40 +1953,45 @@
         previewBox.classList.remove('hidden');
         previewBox.innerHTML = `
           <div class="text-[11px] text-emerald-300 font-semibold leading-snug">
-            ✅ Сертификат готов! Если файл не сохранился автоматически — <b>зажмите картинку пальцем</b> и выберите «Сохранить в Фото».
+            ✅ Сертификат готов! На iPhone <b>зажмите картинку пальцем</b> и выберите «Сохранить в Фото», либо нажмите кнопку ниже:
           </div>
           <img src="${dataUrl}" alt="Именной сертификат" class="w-full rounded-xl border border-slate-700 shadow-lg">
           <button type="button" id="btn-share-cert" class="w-full py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 font-bold text-xs cursor-pointer">
             📤 Сохранить в галерею / Отправить
           </button>
         `;
+        setTimeout(() => {
+          previewBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 100);
       }
 
-      canvas.toBlob((blob) => {
-        if (!blob) return;
-        const blobUrl = URL.createObjectURL(blob);
+      try {
+        canvas.toBlob((blob) => {
+          if (!blob) return;
+          const blobUrl = URL.createObjectURL(blob);
 
-        const link = document.createElement('a');
-        link.href = blobUrl;
-        link.download = fileName;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
+          const link = document.createElement('a');
+          link.href = blobUrl;
+          link.download = fileName;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
 
-        const shareBtn = document.getElementById('btn-share-cert');
-        if (shareBtn) {
-          shareBtn.onclick = async () => {
-            const file = new File([blob], fileName, { type: 'image/png' });
-            if (navigator.canShare && navigator.canShare({ files: [file] })) {
-              try {
-                await navigator.share({ files: [file], title: 'Сертификат взломщика ИИ' });
-              } catch (e) {}
-            } else {
-              window.open(blobUrl, '_blank');
-            }
-          };
-        }
-      }, 'image/png');
+          const shareBtn = document.getElementById('btn-share-cert');
+          if (shareBtn) {
+            shareBtn.onclick = async () => {
+              const file = new File([blob], fileName, { type: 'image/png' });
+              if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                try {
+                  await navigator.share({ files: [file], title: 'Сертификат взломщика ИИ' });
+                } catch (err) {}
+              } else {
+                window.open(blobUrl, '_blank');
+              }
+            };
+          }
+        }, 'image/png');
+      } catch (e) {}
     }
   </script>
 </body>
